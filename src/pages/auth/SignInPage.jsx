@@ -1,20 +1,83 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { FcGoogle } from "react-icons/fc";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import { toast } from "../../utils/toast";
 import { safeRedirect } from "../../utils/Axios";
 import OtpInput from "../../components/OtpInput";
-import { Phone, Lock, User, Mail, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Eye, EyeOff, Flame, Lock, Mail, Pause, Play, Smartphone, Sparkle, User } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { getPublicSettings } from "../../services/settingsApi";
 
+import "./SignInPage.css";
+
 const OTP_LENGTH = 6;
+const INCENSE_POSTER = "/videos/mantravanni-incense-ritual-poster.jpg";
+
+function SignInVisual() {
+  const videoRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [videoUnavailable, setVideoUnavailable] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const pauseForReducedMotion = (event) => {
+      if (event.matches) video.pause();
+    };
+
+    if (!motionPreference.matches) video.play().catch(() => {});
+    motionPreference.addEventListener("change", pauseForReducedMotion);
+    return () => motionPreference.removeEventListener("change", pauseForReducedMotion);
+  }, []);
+
+  const togglePlayback = () => {
+    const video = videoRef.current;
+    if (video.paused) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  };
+
+  return (
+    <div className="signin-visual">
+      <div className="signin-arch" aria-hidden="true">
+        {videoUnavailable ? (
+          <img src={INCENSE_POSTER} alt="" />
+        ) : (
+          <video
+            ref={videoRef}
+            src="/videos/mantravanni-incense-ritual.mp4"
+            poster={INCENSE_POSTER}
+            muted
+            loop
+            playsInline
+            preload="none"
+            onPlaying={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            onError={() => setVideoUnavailable(true)}
+          />
+        )}
+      </div>
+      <div className="signin-visual-title" aria-hidden="true">
+        <span className="signin-ornament"><Sparkle size={20} strokeWidth={1.35} /></span>
+        <p>Make time<br />for <em>stillness.</em></p>
+      </div>
+      {!videoUnavailable && (
+        <button type="button" className="signin-video-toggle" onClick={togglePlayback} aria-label={playing ? "Pause incense video" : "Play incense video"}>
+          {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+        </button>
+      )}
+    </div>
+  );
+}
 
 const SignInPage = () => {
   const [loginType, setLoginType] = useState("mobile");
   const [emailOrUsername, setEmailOrUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   
   const [mobile, setMobile] = useState("");
   const [otp, setOtp] = useState("");
@@ -134,176 +197,124 @@ const SignInPage = () => {
     }
   };
 
-  const inputCls = "w-full pl-12 pr-4 py-3 border border-white/10 rounded-xl focus:ring-1 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all bg-black/20 focus:bg-black/40 text-white placeholder-gray-500";
-  const primaryBtn = "w-full flex items-center justify-center gap-2 bg-gradient-to-r from-primary-500 to-primary-600 text-white py-3.5 rounded-xl hover:from-primary-600 hover:to-primary-700 transition-all active:scale-[0.98] disabled:opacity-70 disabled:active:scale-100 font-semibold shadow-lg shadow-primary-500/20";
+  const isEmail = loginType === "email";
+  const isVerifying = !isEmail && !directPhoneLogin && Boolean(otpSessionId);
+  const canSubmit = isEmail || (isVerifying ? otp.length === OTP_LENGTH : mobile.length === 10);
+
+  let submitAction = handleSendOtp;
+  let submitLabel = isSubmitting ? "Sending code…" : "Send verification code";
+  if (isEmail) {
+    submitAction = handleCustomSignIn;
+    submitLabel = isSubmitting ? "Signing in…" : "Sign in";
+  } else if (directPhoneLogin) {
+    submitAction = handleDirectPhoneLogin;
+    submitLabel = isSubmitting ? "Signing in…" : "Continue";
+  } else if (isVerifying) {
+    submitAction = handleVerifyOtp;
+    submitLabel = isSubmitting ? "Verifying…" : "Verify and sign in";
+  }
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    if (!isSubmitting && canSubmit) submitAction();
+  };
 
   return (
-    <div
-      className="flex items-center justify-center md:justify-end min-h-screen bg-cover bg-center p-6 md:pr-24 relative overflow-hidden font-sans bg-brand-text"
-      style={{ backgroundImage: "url(/frontend-login-bg.png)" }}
-    >
-      <div className="w-full max-w-md bg-black/40 backdrop-blur-xl rounded-2xl p-8 shadow-[0_0_50px_rgba(255,165,0,0.15)] border border-white/10 relative z-10">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <Link to="/" className="inline-flex flex-col items-center group">
-            <div className="grid place-items-center w-14 h-14 rounded-full bg-accent text-secondary-200 text-3xl border border-secondary-400/40 group-hover:scale-105 transition-transform">ॐ</div>
-            <span className="mt-3 text-2xl font-serif font-bold text-white tracking-wide">MantraVanni</span>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.35em] text-secondary-300 mt-1">Sacred living</span>
+    <section className="signin-page" aria-labelledby="signin-title">
+      <div className="signin-shell">
+        <nav className="signin-nav" aria-label="Sign-in navigation">
+          <Link to="/" className="signin-brand">
+            <span className="signin-brand-mark" aria-hidden="true"><Flame size={21} strokeWidth={1.55} /></span>
+            MantraVanni
           </Link>
-          <h2 className="text-lg font-semibold text-white mt-5">Welcome Back</h2>
-          <p className="text-sm text-gray-300 mt-1">Sign in to continue your spiritual journey</p>
-        </div>
+          <Link to="/" className="signin-back"><ArrowLeft size={16} /> Back to shop</Link>
+        </nav>
 
-        {/* Login Type Toggle */}
-        <div className="flex p-1 bg-black/30 rounded-xl mb-8 border border-white/5">
-          <button
-            onClick={() => setLoginType("mobile")}
-            className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 ${
-              loginType === "mobile" ? "bg-primary-500 text-white shadow-lg shadow-primary-500/20" : "text-gray-400 hover:text-white"
-            }`}
-          >
-            <Phone size={16} /> Phone
-          </button>
-          <button
-            onClick={() => setLoginType("email")}
-            className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 ${
-              loginType === "email" ? "bg-primary-500 text-white shadow-lg shadow-primary-500/20" : "text-gray-400 hover:text-white"
-            }`}
-          >
-            <Mail size={16} /> Email
-          </button>
-        </div>
+        <SignInVisual />
 
-        {/* Form Content */}
-        <div className="space-y-5">
-          {loginType === "email" ? (
-            <div className="space-y-5">
-              <div>
-                <label htmlFor="signin-identifier" className="block text-sm font-medium text-gray-300 mb-1.5">Email or Username</label>
-                <div className="relative">
-                  <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
-                  <input
-                    id="signin-identifier"
-                    autoComplete="username"
-                    placeholder="you@example.com"
-                    className={inputCls}
-                    value={emailOrUsername}
-                    onChange={(e) => setEmailOrUsername(e.target.value)}
-                    onKeyDown={(e) => e.key === 'Enter' && handleCustomSignIn()}
-                  />
-                </div>
-              </div>
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label htmlFor="signin-password" className="block text-sm font-medium text-gray-300">Password</label>
-                  <Link to="/forgot-password" className="text-sm font-medium text-primary-400 hover:text-primary-300 transition-colors">
-                    Forgot password?
-                  </Link>
-                </div>
-                <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
-                  <input
-                    id="signin-password"
-                    autoComplete="current-password"
-                    type="password"
-                    placeholder="••••••••"
-                    className={inputCls}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    onKeyDown={(e) => e.key === 'Enter' && handleCustomSignIn()}
-                  />
-                </div>
-              </div>
-              <button onClick={handleCustomSignIn} disabled={isSubmitting} className={`${primaryBtn} mt-2`}>
-                {isSubmitting ? "Processing..." : "Sign In"}
-                {!isSubmitting && <ChevronRight size={18} />}
+        <div className="signin-content">
+          <div className="signin-content-inner">
+            <header className="signin-heading">
+              <h1 id="signin-title">Welcome back<span>.</span></h1>
+              <p>Sign in to your MantraVanni account.</p>
+            </header>
+
+            <div className="signin-methods" role="group" aria-label="Sign-in method">
+              <button type="button" aria-pressed={!isEmail} disabled={isSubmitting} onClick={() => setLoginType("mobile")}>
+                <Smartphone size={17} /> Mobile
+              </button>
+              <button type="button" aria-pressed={isEmail} disabled={isSubmitting} onClick={() => setLoginType("email")}>
+                <Mail size={17} /> Email
               </button>
             </div>
-          ) : (
-            <div className="space-y-5">
-              <div>
-                <label htmlFor="signin-mobile" className="block text-sm font-medium text-gray-300 mb-1.5">Mobile Number</label>
-                <div className="flex rounded-xl overflow-hidden border border-white/10 focus-within:ring-1 focus-within:ring-primary-500 focus-within:border-primary-500 transition-all bg-black/20 focus-within:bg-black/40">
-                  <span className="flex items-center justify-center px-4 border-r border-white/10 text-primary-400 font-medium bg-black/20">+91</span>
-                  <input
-                    id="signin-mobile"
-                    autoComplete="tel-national"
-                    inputMode="numeric"
-                    disabled={!!otpSessionId}
-                    type="tel"
-                    maxLength="10"
-                    className="flex-1 w-full px-4 py-3 outline-none bg-transparent text-white placeholder-gray-500"
-                    placeholder="Enter 10 digit number"
-                    value={mobile}
-                    onChange={(e) => setMobile(e.target.value.replace(/\D/g, ""))}
-                    onKeyDown={(e) => e.key === 'Enter' && !otpSessionId && (directPhoneLogin ? handleDirectPhoneLogin() : handleSendOtp())}
-                  />
-                </div>
-              </div>
-              {directPhoneLogin ? (
-                <button onClick={handleDirectPhoneLogin} disabled={isSubmitting || mobile.length !== 10} className={primaryBtn}>
-                  {isSubmitting ? "Signing in..." : "Continue"}
-                  {!isSubmitting && <ChevronRight size={18} />}
-                </button>
-              ) : !otpSessionId ? (
-                <button onClick={handleSendOtp} disabled={isSubmitting || mobile.length !== 10} className={primaryBtn}>
-                  {isSubmitting ? "Sending OTP..." : "Send OTP"}
-                  {!isSubmitting && <ChevronRight size={18} />}
-                </button>
-              ) : (
-                <div className="space-y-4">
-                  <label className="block text-sm font-medium text-gray-300 text-center">
-                    Enter the {OTP_LENGTH}-digit OTP sent to +91 {mobile}
-                  </label>
-                  <OtpInput length={OTP_LENGTH} value={otp} onChange={setOtp} />
-                  <button onClick={handleVerifyOtp} disabled={isSubmitting || otp.length !== OTP_LENGTH} className={primaryBtn}>
-                    {isSubmitting ? "Verifying..." : "Verify & Sign In"}
-                    {!isSubmitting && <ChevronRight size={18} />}
-                  </button>
-                  <div className="flex justify-between text-xs text-gray-400">
-                    <button type="button" onClick={handleSendOtp} disabled={isSubmitting} className="hover:text-white underline">Resend OTP</button>
-                    <button type="button" onClick={() => { setOtpSessionId(null); setOtp(""); }} className="hover:text-white underline">Change number</button>
+
+            <form className="signin-form" onSubmit={handleSubmit} aria-busy={isSubmitting}>
+              {isEmail ? (
+                <>
+                  <div className="signin-field">
+                    <label htmlFor="signin-identifier">Email or username</label>
+                    <div className="signin-input">
+                      <User size={17} aria-hidden="true" />
+                      <input id="signin-identifier" autoComplete="username" placeholder="Enter your email or username" value={emailOrUsername} onChange={(event) => setEmailOrUsername(event.target.value)} required />
+                    </div>
+                  </div>
+                  <div className="signin-field">
+                    <div className="signin-field-row">
+                      <label htmlFor="signin-password">Password</label>
+                      <Link to="/contact-us">Need help?</Link>
+                    </div>
+                    <div className="signin-input">
+                      <Lock size={17} aria-hidden="true" />
+                      <input id="signin-password" autoComplete="current-password" type={showPassword ? "text" : "password"} placeholder="Enter your password" value={password} onChange={(event) => setPassword(event.target.value)} required />
+                      <button type="button" className="signin-password-toggle" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword(!showPassword)}>
+                        {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                      </button>
+                    </div>
+                  </div>
+                </>
+              ) : isVerifying ? (
+                <div className="signin-field">
+                  <p className="signin-label" id="signin-otp-label">Verification code</p>
+                  <p className="signin-hint" aria-live="polite">Enter the {OTP_LENGTH}-digit code sent to +91 {mobile}.</p>
+                  <div className="signin-otp" role="group" aria-labelledby="signin-otp-label">
+                    <OtpInput length={OTP_LENGTH} value={otp} onChange={setOtp} />
+                  </div>
+                  <div className="signin-field-row">
+                    <button type="button" onClick={handleSendOtp} disabled={isSubmitting}>Resend code</button>
+                    <button type="button" disabled={isSubmitting} onClick={() => { setOtpSessionId(null); setOtp(""); }}>Change number</button>
                   </div>
                 </div>
+              ) : (
+                <div className="signin-field">
+                  <label htmlFor="signin-mobile">Mobile number</label>
+                  <div className="signin-input">
+                    <span className="signin-dial-code" aria-hidden="true">+91</span>
+                    <input id="signin-mobile" aria-describedby={!directPhoneLogin ? "signin-mobile-hint" : undefined} autoComplete="tel-national" inputMode="numeric" type="tel" maxLength={10} placeholder="Enter 10-digit number" value={mobile} onChange={(event) => setMobile(event.target.value.replace(/\D/g, ""))} required />
+                  </div>
+                  {!directPhoneLogin && <p className="signin-hint" id="signin-mobile-hint">We’ll send a one-time code to this number.</p>}
+                </div>
               )}
-            </div>
-          )}
-        </div>
 
-        <div className="mt-8">
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-white/10"></div></div>
-            <div className="relative flex justify-center text-sm">
-              <span className="px-4 bg-[#14100E] text-gray-500 rounded-full border border-white/5">Or continue with</span>
-            </div>
-          </div>
-          <div className="mt-6">
-            <button
-              onClick={handleGoogleLogin}
-              disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-3 bg-brand-bg/5 border border-white/10 text-white py-3.5 rounded-xl hover:bg-brand-bg/10 hover:border-white/20 transition-all active:scale-[0.98] font-medium shadow-sm disabled:opacity-50"
-            >
-              <FcGoogle size={22} />
+              <button type="submit" className="signin-submit" disabled={isSubmitting || !canSubmit}>
+                {submitLabel}
+                {!isSubmitting && <ArrowRight size={18} aria-hidden="true" />}
+              </button>
+            </form>
+
+            <div className="signin-divider"><span>or</span></div>
+            <button type="button" className="signin-google" onClick={handleGoogleLogin} disabled={isSubmitting}>
+              <FcGoogle size={20} aria-hidden="true" />
               Continue with Google
             </button>
+
+            <p className="signin-signup">New to MantraVanni? <Link to="/signup">Create an account <ArrowUpRight size={14} aria-hidden="true" /></Link></p>
           </div>
         </div>
-
-        <p className="text-center text-xs text-gray-500 mt-6">
-          By continuing you agree to our{" "}
-          <Link to="/terms-and-conditions" className="underline hover:text-white">Terms</Link> and{" "}
-          <Link to="/privacy-policy" className="underline hover:text-white">Privacy Policy</Link>.
-        </p>
-
-        <p className="text-center text-sm text-gray-400 mt-4">
-          Don't have an account?{" "}
-          <Link to="/signup" className="text-primary-400 font-semibold hover:text-primary-300 transition-colors">
-            Create an account
-          </Link>
+        <p className="signin-legal">
+          By continuing, you agree to our <Link to="/terms-and-conditions">Terms</Link> and <Link to="/privacy-policy">Privacy Policy</Link>.
         </p>
       </div>
-
-    </div>
+    </section>
   );
 };
 

@@ -1,5 +1,5 @@
 import React, { Suspense } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useMatch } from "react-router-dom";
 
 import Header from "./components/Header/header.jsx";
 import Footer from "./components/Footer/footer.jsx";
@@ -12,16 +12,17 @@ import MarketingProvider from "./marketing/MarketingProvider.jsx";
 
 const Layout = () => {
   const { divRef, progressWidth } = useWindowContext();
+  const isSignIn = useMatch("/signin");
 
   return (
     <div className="flex flex-col min-h-screen bg-brand-bg">
       {/* Header Component */}
-      <Header />
+      {!isSignIn && <Header />}
 
       {/* Main content area */}
       <div ref={divRef} className="flex-1 overflow-auto bg-brand-bg">
         {/* Progress Bar (conditionally displayed based on the loading state or some condition) */}
-        <ProgressBar progressWidth={progressWidth} />
+        {!isSignIn && <ProgressBar progressWidth={progressWidth} />}
 
         {/* Scroll to top functionality for route changes */}
         <ScrollToTop />
@@ -36,10 +37,10 @@ const Layout = () => {
       </div>
 
       {/* Footer Component */}
-      <Footer />
+      {!isSignIn && <Footer />}
 
       {/* JD Bot store support widget (renders only if enabled for this tenant) */}
-      <StoreBotWidget />
+      {!isSignIn && <StoreBotWidget />}
 
       {/* Meta Pixel + consent banner (renders nothing unless marketing is enabled for this tenant) */}
       <MarketingProvider />
