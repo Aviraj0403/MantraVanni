@@ -9,6 +9,7 @@ import { useWindowContext } from "./context/windowContext.jsx";
 import StoreBotWidget from "./components/bots/StoreBotWidget.jsx";
 import SpiritualLoader from "./components/SpiritualLoader.jsx";
 import MarketingProvider from "./marketing/MarketingProvider.jsx";
+import GrowthSlot from "./growth/GrowthSlot.jsx";
 
 const Layout = () => {
   const { divRef, progressWidth } = useWindowContext();
@@ -16,6 +17,7 @@ const Layout = () => {
 
   return (
     <div className="flex flex-col min-h-screen bg-brand-bg">
+      <GrowthSlot name="layout.top" />
       {/* Header Component */}
       {!isSignIn && <Header />}
 
@@ -36,6 +38,7 @@ const Layout = () => {
         </main>
       </div>
 
+      <GrowthSlot name="layout.beforeFooter" />
       {/* Footer Component */}
       {!isSignIn && <Footer />}
 
