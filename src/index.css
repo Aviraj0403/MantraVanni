@@ -35,7 +35,7 @@
   --color-accent-800: #451010;
   --color-accent-900: #2B0B0B;
   
-  --color-brand-bg: #FFF9F0;   /* Warm Sandalwood Silk Cream */
+  --color-brand-bg: #E9EFE3;   /* Pale sage */
   --color-brand-text: #3E2723; /* Deep Earth Brown */
   
   --color-secondary: #D4AF37;
@@ -53,8 +53,6 @@
     color: var(--color-brand-text);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    background-image: radial-gradient(circle at 50% 0%, #ffffff 0%, #FFF9F0 72%, #F9EDBF 100%);
-    background-attachment: fixed;
   }
 
   h1, h2, h3, h4, h5, h6 {

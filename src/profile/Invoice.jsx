@@ -103,7 +103,7 @@ export default function Invoice() {
   };
 
   return (
-    <div className="min-h-screen bg-primary-50 p-4 md:p-6 flex justify-center items-start relative">
+    <div className="min-h-screen bg-brand-bg p-4 md:p-6 flex justify-center items-start relative">
 
       {/* WATERMARK */}
       <div aria-hidden="true" className="absolute top-1/2 left-1/2 text-[22rem] leading-none text-accent opacity-[0.03] -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none">ॐ</div>

@@ -28,7 +28,7 @@ export default function FAQPage() {
   const [openIndex, setOpenIndex] = useState(null);
 
   return (
-    <section className="bg-gradient-to-br from-primary-50 to-white min-h-screen p-6 md:p-12">
+    <section className="bg-brand-bg min-h-screen p-6 md:p-12">
       {/* Header */}
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-bold text-primary-600 mb-4 flex justify-center items-center gap-2">

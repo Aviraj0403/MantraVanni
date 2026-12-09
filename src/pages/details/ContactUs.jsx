@@ -28,7 +28,7 @@ export default function ContactUs() {
   };
 
   return (
-    <section className="min-h-screen bg-[#faf6ee] text-[#49372b] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#a66542]" aria-labelledby="contact-heading">
+    <section className="min-h-screen bg-brand-bg text-[#49372b] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#a66542]" aria-labelledby="contact-heading">
       <div className="relative isolate overflow-hidden border-b border-[#e9dfd1] bg-[#f1e7d7]">
         <Flower2 className="pointer-events-none absolute -right-12 top-8 -z-10 size-[340px] -rotate-12 text-[#b99a72]/10 sm:right-8" strokeWidth={0.6} aria-hidden="true" />
         <div className="mx-auto max-w-[1280px] px-5 pb-10 pt-6 sm:px-8 sm:pb-14 lg:px-10">

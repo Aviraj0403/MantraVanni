@@ -12,7 +12,7 @@ const values = [
 
 export default function AboutUs() {
   return (
-    <main className="overflow-hidden bg-[#faf6ee] text-[#513b2c] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#b58c58]">
+    <main className="overflow-hidden bg-brand-bg text-[#513b2c] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#b58c58]">
       <section className="relative isolate flex min-h-[440px] items-center overflow-hidden bg-[#51241f] sm:min-h-[500px] lg:min-h-[550px]" aria-labelledby="about-heading">
         <img src={aboutHero} alt="A glowing brass diya, rudraksha mala and incense arranged on a sandstone plinth against a deep maroon backdrop" className="absolute inset-0 -z-20 h-full w-full object-cover object-[68%_center] sm:object-center" fetchPriority="high" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#32150fe8_0%,#3b1913c4_35%,#3b19134d_65%,transparent_100%)]" />

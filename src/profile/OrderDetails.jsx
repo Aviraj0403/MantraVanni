@@ -15,7 +15,7 @@ export default function OrderDetails() {
   /* ── Loading / Error states ── */
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center gap-4 p-6">
+      <div className="min-h-screen bg-brand-bg flex flex-col items-center justify-center gap-4 p-6">
         <div className="w-14 h-14 rounded-full border-4 border-primary-500 border-t-transparent animate-spin" />
         <p className="text-gray-500 font-semibold text-sm">Fetching your order…</p>
       </div>
@@ -24,7 +24,7 @@ export default function OrderDetails() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center gap-4 p-6 text-center">
+      <div className="min-h-screen bg-brand-bg flex flex-col items-center justify-center gap-4 p-6 text-center">
         <Package size={40} className="text-primary-300" />
         <p className="text-brand-text font-bold">{error}</p>
         <button
@@ -39,7 +39,7 @@ export default function OrderDetails() {
 
   if (!order) {
     return (
-      <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center gap-4 p-6 text-center">
+      <div className="min-h-screen bg-brand-bg flex flex-col items-center justify-center gap-4 p-6 text-center">
         <Package size={40} className="text-gray-300" />
         <p className="text-gray-600 font-bold">Order not found</p>
         <button
@@ -63,7 +63,7 @@ export default function OrderDetails() {
   };
 
   return (
-    <div className="bg-gray-50 min-h-screen pb-10">
+    <div className="bg-brand-bg min-h-screen pb-10">
 
       {/* ── Sticky top bar ── */}
       <div className="sticky top-0 z-30 bg-brand-bg/90 backdrop-blur-md border-b border-gray-100 px-4 py-3 flex items-center justify-between gap-3">

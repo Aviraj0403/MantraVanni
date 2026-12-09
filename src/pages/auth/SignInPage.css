@@ -8,7 +8,7 @@
   display: grid;
   align-items: center;
   padding: clamp(16px, 3vw, 48px);
-  background: #e8ece2;
+  background: var(--color-brand-bg);
   color: var(--signin-ink);
 }
 

@@ -362,7 +362,7 @@ export default function CartPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen justify-center bg-[#f7f5f1] px-3 pb-28 pt-5 sm:px-6 sm:py-8 md:pb-10">
+    <div className="relative flex min-h-screen justify-center bg-brand-bg px-3 pb-28 pt-5 sm:px-6 sm:py-8 md:pb-10">
       {renderContent()}
       {offersEnabled && <ApplyCouponPanel
         isOpen={couponOpen}

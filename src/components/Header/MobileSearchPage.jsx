@@ -141,7 +141,7 @@ export default function MobileSearchPage() {
   const canSearch = debouncedQuery.length > 1;
 
   return (
-    <div className="min-h-screen bg-[#f5f5f5] pb-24 text-[#30291f] md:pb-12">
+    <div className="min-h-screen bg-brand-bg pb-24 text-[#30291f] md:pb-12">
       <div className="sticky top-0 z-40 border-b border-[#e5e1db] bg-brand-bg px-4 py-3 shadow-[0_3px_12px_rgba(40,28,12,0.08)] md:top-0 md:px-8 md:py-4">
         <form
           onSubmit={handleSubmit}

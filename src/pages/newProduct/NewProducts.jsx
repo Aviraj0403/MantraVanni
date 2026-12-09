@@ -45,7 +45,7 @@ const NewProducts = () => {
   const products = productsData?.products || [];
 
   return (
-    <section className="bg-[#fbf7f1] py-10 sm:py-14 min-h-screen">
+    <section className="bg-brand-bg py-10 sm:py-14 min-h-screen">
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6">
         
         {/* Header Section */}

@@ -1,4 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { X } from "lucide-react";
 import { productPath } from "../../utils/productPath";
 import { Link } from "react-router-dom";
 import { getPublicSettings } from "../../services/settingsApi";
@@ -50,8 +52,13 @@ const StoreBotWidget = () => {
   const [phone, setPhone] = useState("");
   const sessionRef = useRef(null);
   const scrollRef = useRef(null);
-  const inputRef = useRef(null);
   const launcherRef = useRef(null);
+  const closeRef = useRef(null);
+
+  const closeChat = useCallback(() => {
+    setOpen(false);
+    requestAnimationFrame(() => launcherRef.current?.focus({ preventScroll: true }));
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -69,11 +76,11 @@ const StoreBotWidget = () => {
 
   useEffect(() => {
     if (!open) return undefined;
-    const onKey = (e) => { if (e.key === "Escape") { setOpen(false); launcherRef.current?.focus(); } };
+    closeRef.current?.focus({ preventScroll: true });
+    const onKey = (e) => { if (e.key === "Escape" && !e.defaultPrevented) closeChat(); };
     window.addEventListener("keydown", onKey);
-    const tm = setTimeout(() => inputRef.current?.focus(), 50);
-    return () => { window.removeEventListener("keydown", onKey); clearTimeout(tm); };
-  }, [open]);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, closeChat]);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -142,23 +149,24 @@ const StoreBotWidget = () => {
         </button>
       )}
 
-      {open && (
+      {open && createPortal(
         <div
           role="dialog"
           aria-label={`${name} chat`}
-          className="fixed inset-0 z-[120] flex h-dvh flex-col overflow-hidden bg-white shadow-2xl sm:inset-auto sm:h-[600px] sm:max-h-[calc(100dvh-2rem)] sm:w-[380px] sm:rounded-2xl sm:border sm:border-gray-200"
-          style={{ ...(window.innerWidth >= 640 ? { [side]: "1.25rem", bottom: "1.25rem" } : {}), paddingBottom: "env(safe-area-inset-bottom)" }}
+          className={`fixed inset-0 z-[1000] flex h-dvh flex-col overflow-hidden bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl sm:inset-auto sm:bottom-5 sm:h-[600px] sm:max-h-[calc(100dvh-2.5rem)] sm:w-[380px] sm:rounded-2xl sm:border sm:border-gray-200 sm:pb-0 ${side === "left" ? "sm:left-5" : "sm:right-5"}`}
         >
-          <header className="flex items-center gap-3 px-4 py-3 text-white" style={{ backgroundColor: color }}>
+          <header className="flex shrink-0 items-center gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 text-white sm:pt-3" style={{ backgroundColor: color }}>
             <Avatar />
             <div className="min-w-0 flex-1">
               <div className="truncate text-sm font-semibold">{name}</div>
               <div className="text-xs opacity-80">We usually reply instantly</div>
             </div>
-            <button type="button" onClick={() => { setOpen(false); launcherRef.current?.focus(); }} aria-label="Close chat" className="rounded-lg p-2 text-xl leading-none hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">×</button>
+            <button ref={closeRef} type="button" onClick={closeChat} aria-label="Close chat" className="grid size-11 shrink-0 place-items-center rounded-lg bg-white text-gray-900 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900">
+              <X size={22} aria-hidden="true" />
+            </button>
           </header>
 
-          <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-gray-50 px-4 py-4" aria-live="polite">
+          <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-gray-50 px-4 py-4" aria-live="polite">
             <div className="max-w-[88%] rounded-2xl rounded-tl-sm border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-800">{cfg.greeting || "Hi! How can I help you today?"}</div>
 
             {msgs.length === 0 && (
@@ -218,13 +226,12 @@ const StoreBotWidget = () => {
             )}
           </div>
 
-          <div className="border-t border-gray-200 bg-white p-3">
+          <div className="shrink-0 border-t border-gray-200 bg-white p-3">
             {!showOrder && (
               <button type="button" onClick={() => setShowOrder(true)} className="mb-2 text-xs font-medium underline" style={{ color }}>Track my order</button>
             )}
             <form onSubmit={(e) => { e.preventDefault(); send(input); }} className="flex items-end gap-2">
               <textarea
-                ref={inputRef}
                 value={input}
                 rows={1}
                 onChange={(e) => setInput(e.target.value.slice(0, 500))}
@@ -238,7 +245,8 @@ const StoreBotWidget = () => {
               </button>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

@@ -24,7 +24,7 @@ const questions = [
 
 export default function ShippingInfo() {
   return (
-    <main className="min-h-screen bg-[#faf8f2] text-[#45503c] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#8c9a70]">
+    <main className="min-h-screen bg-brand-bg text-[#45503c] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#8c9a70]">
       <header className="relative overflow-hidden border-b border-[#dfe3d3] bg-[#eaf0e2]">
         <div className="pointer-events-none absolute -right-24 -top-32 size-[460px] rounded-full border border-[#a6b28c]/15 shadow-[0_0_0_60px_#a6b28c08,0_0_0_120px_#a6b28c05]" aria-hidden="true" />
         <div className="relative mx-auto max-w-[1240px] px-5 pb-10 pt-6 sm:px-8 sm:pb-14 lg:px-10">

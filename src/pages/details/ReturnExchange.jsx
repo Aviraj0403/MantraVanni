@@ -23,7 +23,7 @@ const steps = [
 
 export default function ReturnExchange() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#fcf8f3] text-[#66524a] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#875251]">
+    <main className="min-h-screen overflow-hidden bg-brand-bg text-[#66524a] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#875251]">
       <header className="relative isolate flex min-h-[500px] items-center overflow-hidden bg-[#efe1d9] sm:min-h-[520px]">
         <img src={returnsHero} alt="An open kraft box with a brass diya, protective paper and a cotton pouch, ready to be handled with care" className="absolute inset-0 -z-20 h-full w-full object-cover object-[68%_center] sm:object-center" fetchPriority="high" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#f6ebe4f0_0%,#f6ebe4ed_65%,#f6ebe470_100%)] sm:bg-[linear-gradient(90deg,#f6ebe4f5_0%,#f6ebe4e8_36%,#f6ebe47a_65%,#f6ebe41a_100%)]" />

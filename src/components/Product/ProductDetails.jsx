@@ -165,7 +165,7 @@ export default function ProductDetails() {
 
   /* ── loading / error ── */
   if (isLoading) return (
-    <div className="min-h-screen flex items-center justify-center bg-primary-50/30">
+    <div className="min-h-screen flex items-center justify-center bg-brand-bg">
       <div className="flex flex-col items-center gap-4">
         <div className="w-12 h-12 rounded-full border-4 border-primary-500 border-t-transparent animate-spin" />
         <p className="text-sm text-primary-400 font-medium tracking-wide">Loading product…</p>

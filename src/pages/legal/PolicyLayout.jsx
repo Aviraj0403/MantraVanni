@@ -25,7 +25,7 @@ export default function PolicyLayout({ title, summary, path, lastUpdated, sectio
   const render = (s) => (typeof s === "function" ? s(store) : s);
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-primary-50 to-white px-5 py-10 sm:px-8 md:py-14">
+    <main className="min-h-screen bg-brand-bg px-5 py-10 sm:px-8 md:py-14">
       <div className="mx-auto max-w-4xl">
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-gray-500">
           <Link to="/" className="hover:text-primary-600">Home</Link>

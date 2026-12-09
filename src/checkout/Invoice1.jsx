@@ -45,7 +45,7 @@ export default function Invoice() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-primary-50">
+      <div className="min-h-screen flex items-center justify-center bg-brand-bg">
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 border-4 border-secondary-200 border-t-accent rounded-full animate-spin"></div>
           <p className="text-primary-600 font-bold animate-pulse">Generating Invoice...</p>
@@ -56,7 +56,7 @@ export default function Invoice() {
 
   if (error || !orderData) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-primary-50 p-4">
+      <div className="min-h-screen flex items-center justify-center bg-brand-bg p-4">
         <div className="bg-brand-bg p-8 rounded-2xl shadow-xl border border-red-100 text-center max-w-md">
           <div className="w-16 h-16 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
             <Printer size={32} />
@@ -144,7 +144,7 @@ export default function Invoice() {
   };
 
   return (
-    <div className="min-h-screen bg-primary-50 p-4 md:p-6 flex justify-center items-start relative">
+    <div className="min-h-screen bg-brand-bg p-4 md:p-6 flex justify-center items-start relative">
       {/* WATERMARK */}
       <span aria-hidden="true" className="absolute top-1/2 left-1/2 font-serif text-[16rem] leading-none text-accent opacity-[0.04] -translate-x-1/2 -translate-y-1/2 pointer-events-none z-11 select-none">ॐ</span>
 

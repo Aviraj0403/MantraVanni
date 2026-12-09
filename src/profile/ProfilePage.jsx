@@ -51,7 +51,7 @@ export default function ProfilePage() {
   const activeTab = allTabs.find((t) => t.key === activeKey);
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col md:flex-row">
+    <div className="min-h-screen bg-brand-bg flex flex-col md:flex-row">
 
       {/* ── Desktop Sidebar ─────────────────────────────── */}
       <aside className="hidden md:flex flex-col w-64 bg-brand-bg border-r border-gray-100 min-h-screen sticky top-0 h-screen">

@@ -9,7 +9,7 @@ const StoreUnavailable = () => {
 
   return (
     <main
-      className="flex min-h-screen items-center justify-center bg-gradient-to-b from-amber-50 via-white to-rose-50 px-4 py-12"
+      className="flex min-h-screen items-center justify-center bg-brand-bg px-4 py-12"
       aria-labelledby="store-unavailable-title"
     >
       <section className="w-full max-w-md rounded-3xl border border-amber-100 bg-white/90 p-8 text-center shadow-[0_20px_60px_-25px_rgba(120,53,15,0.35)] backdrop-blur">
