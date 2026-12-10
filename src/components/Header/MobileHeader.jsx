@@ -65,8 +65,10 @@ export default function MobileHeader() {
   };
 
   const bottomItemClass = (active) =>
-    `flex min-w-[52px] flex-col items-center justify-center gap-1 text-[10px] font-semibold transition ${
-      active ? "text-primary-600" : "text-[#736b60]"
+    `flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-full text-[10px] font-semibold leading-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-secondary-200 motion-safe:transition-colors ${
+      active
+        ? "bg-linear-to-br from-secondary-100 to-secondary-400 text-brand-dark shadow-[inset_0_1px_0_#ffffff80,0_3px_10px_#21081866] min-[390px]:flex-[1.45] min-[390px]:flex-row min-[390px]:gap-1.5"
+        : "text-primary-100 hover:bg-white/10 hover:text-white"
     }`;
 
   return (
@@ -106,10 +108,10 @@ export default function MobileHeader() {
 
       <div className="h-[72px]" />
 
-      <nav className="fixed inset-x-0 bottom-0 z-[80] border-t border-secondary-200/80 bg-brand-bg/95 px-2 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_24px_rgba(139,30,30,0.11)] backdrop-blur-xl">
-        <div className="mx-auto grid max-w-md grid-cols-5 items-end">
-          <Link to="/" className={bottomItemClass(isActive("home"))}>
-            <Home size={21} strokeWidth={isActive("home") ? 2.3 : 1.8} />
+      <nav aria-label="Mobile shortcuts" className="pointer-events-none fixed inset-x-0 bottom-[calc(0.625rem+env(safe-area-inset-bottom))] z-[80] px-3">
+        <div className="pointer-events-auto mx-auto flex max-w-[430px] items-center gap-0.5 rounded-full border border-secondary-400/55 bg-linear-to-r from-brand-dark via-primary-800 to-brand-dark p-1.5 shadow-[0_10px_26px_#39152b52]">
+          <Link to="/" aria-current={isActive("home") ? "page" : undefined} className={bottomItemClass(isActive("home"))}>
+            <Home size={19} strokeWidth={1.9} aria-hidden="true" />
             <span>Home</span>
           </Link>
 
@@ -121,38 +123,33 @@ export default function MobileHeader() {
             aria-haspopup="dialog"
             className={bottomItemClass(isMenuOpen)}
           >
-            <Grid2X2 size={21} strokeWidth={isMenuOpen ? 2.3 : 1.8} />
+            <Grid2X2 size={19} strokeWidth={1.9} aria-hidden="true" />
             <span>Menu</span>
           </button>
 
           <Link
             to="/search"
-            className="group -mt-7 flex flex-col items-center gap-1 text-[10px] font-bold text-primary-600"
+            className={bottomItemClass(isActive("search"))}
             aria-label="Search products"
+            aria-current={isActive("search") ? "page" : undefined}
           >
-            <span
-              className={`grid h-12 w-12 place-items-center rounded-full border-[3px] border-white shadow-[0_5px_16px_rgba(139,30,30,0.28)] transition active:scale-95 ${
-                isActive("search") ? "bg-[#321024] text-white" : "bg-primary-500 text-white"
-              }`}
-            >
-              <Search size={22} strokeWidth={2.1} />
-            </span>
+            <Search size={19} strokeWidth={1.9} aria-hidden="true" />
             <span>Search</span>
           </Link>
 
-          <Link to="/new-products" className={bottomItemClass(isActive("shop"))}>
-            <Store size={21} strokeWidth={isActive("shop") ? 2.3 : 1.8} />
+          <Link to="/new-products" aria-current={isActive("shop") ? "page" : undefined} className={bottomItemClass(isActive("shop"))}>
+            <Store size={19} strokeWidth={1.9} aria-hidden="true" />
             <span>Shop</span>
           </Link>
 
-          <button
-            type="button"
-            onClick={handleProfileClick}
+          <Link
+            to={user ? "/profile" : "/signin?redirect=/profile"}
+            aria-current={isActive("account") ? "page" : undefined}
             className={bottomItemClass(isActive("account"))}
           >
-            <CircleUserRound size={21} strokeWidth={isActive("account") ? 2.3 : 1.8} />
+            <CircleUserRound size={19} strokeWidth={1.9} aria-hidden="true" />
             <span>Account</span>
-          </button>
+          </Link>
         </div>
       </nav>
 

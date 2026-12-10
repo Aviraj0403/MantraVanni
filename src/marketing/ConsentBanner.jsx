@@ -14,7 +14,7 @@ export default function ConsentBanner({ current, onAccept, onDecline, onDismiss 
       role="region"
       aria-label="Cookie and ad preferences"
       aria-describedby="mv-consent-text"
-      className="fixed inset-x-0 bottom-0 z-[60] px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6"
+      className="fixed inset-x-0 bottom-[var(--mobile-dock-clearance,0px)] z-[60] px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6"
     >
       <div className="mx-auto flex max-w-3xl flex-col gap-3 rounded-2xl border border-primary-100 bg-brand-bg p-4 text-brand-text shadow-xl sm:flex-row sm:items-center sm:gap-5 sm:p-5">
         <p id="mv-consent-text" className="flex-1 text-[13px] leading-relaxed text-gray-700">

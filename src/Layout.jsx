@@ -16,7 +16,7 @@ const Layout = () => {
   const isSignIn = useMatch("/signin");
 
   return (
-    <div className="flex flex-col min-h-screen bg-brand-bg">
+    <div className={`flex min-h-screen flex-col bg-brand-bg ${!isSignIn ? "max-md:[--mobile-dock-clearance:calc(4.75rem+env(safe-area-inset-bottom))] max-md:pb-(--mobile-dock-clearance)" : ""}`}>
       <GrowthSlot name="layout.top" />
       {/* Header Component */}
       {!isSignIn && <Header />}

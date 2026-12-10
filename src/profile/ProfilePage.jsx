@@ -137,7 +137,7 @@ export default function ProfilePage() {
       </main>
 
       {/* ── Mobile bottom tab bar ───────────────────────── */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-brand-bg border-t border-gray-100 flex items-stretch safe-area-inset-bottom shadow-[0_-4px_24px_rgba(0,0,0,0.06)]">
+      <nav className="md:hidden fixed bottom-[var(--mobile-dock-clearance,0px)] left-0 right-0 z-30 bg-brand-bg border-t border-gray-100 flex items-stretch shadow-[0_-4px_24px_rgba(0,0,0,0.06)]">
         {allTabs.filter(t => t.key !== "delete").map((tab) => {
           const Icon = tab.icon;
           const isActive = activeKey === tab.key;

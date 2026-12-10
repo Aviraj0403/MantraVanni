@@ -620,7 +620,7 @@ export default function ProductDetails() {
       </div>
 
       {/* ═══ Mobile sticky CTA ═══ */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 flex gap-0 border-t border-primary-100 bg-brand-bg shadow-[0_-4px_20px_rgba(107,46,159,0.1)]">
+      <div className="lg:hidden fixed bottom-[var(--mobile-dock-clearance,0px)] inset-x-0 z-30 flex gap-0 border-t border-primary-100 bg-brand-bg shadow-[0_-4px_20px_rgba(107,46,159,0.1)]">
         <button
           onClick={doAdd}
           disabled={soldOut}
@@ -639,7 +639,7 @@ export default function ProductDetails() {
 
       {/* ═══ Toast ═══ */}
       {toastMsg && (
-        <div className="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-accent-800 text-white px-6 py-3 rounded-full shadow-2xl text-sm font-medium whitespace-nowrap animate-fadeIn">
+        <div className="fixed bottom-[calc(var(--mobile-dock-clearance,0px)+4rem)] lg:bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-accent-800 text-white px-6 py-3 rounded-full shadow-2xl text-sm font-medium whitespace-nowrap animate-fadeIn">
           <FaCheckCircle className="text-primary-400" size={15} />
           {toastMsg}
           <button onClick={() => navigate("/cart")} className="ml-1 font-bold text-primary-300 hover:text-white">
