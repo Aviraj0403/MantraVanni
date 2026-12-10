@@ -59,7 +59,7 @@ function IncenseSmoke({ paused }) {
   if (reducedMotion) return null;
 
   return (
-    <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-hidden" viewBox="0 0 1959 803" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <svg className="pointer-events-none absolute inset-0 hidden h-full w-full overflow-hidden md:block" viewBox="0 0 1959 803" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={`${id}-fade`} x1="0" y1="1" x2="0" y2="0">
           <stop offset="0%" stopColor="#fff8ee" stopOpacity="0" />
@@ -109,34 +109,40 @@ export default function BannerSlider() {
 
   return (
     <section className="w-full overflow-hidden bg-brand-bg text-brand-text" aria-label="MantraVanni collections">
-      <div className="relative w-full aspect-[1600/656] overflow-hidden [container-type:inline-size] bg-[#f5d5df] text-[#39152b] [&_a:focus-visible]:outline-2 [&_button:focus-visible]:outline-2 [&_a:focus-visible]:outline-[#78264c] [&_button:focus-visible]:outline-[#78264c] [&_a:focus-visible]:outline-offset-3 [&_button:focus-visible]:outline-offset-3 motion-reduce:[&_*]:transition-none" role="region" aria-roledescription="carousel" aria-label="Spiritual collections"
+      <div className="relative w-full overflow-hidden [container-type:inline-size] bg-[#fff8ec] text-[#39152b] md:aspect-[1600/656] md:bg-[#f5d5df] [&_a:focus-visible]:outline-2 [&_button:focus-visible]:outline-2 [&_a:focus-visible]:outline-[#78264c] [&_button:focus-visible]:outline-[#78264c] [&_a:focus-visible]:outline-offset-3 [&_button:focus-visible]:outline-offset-3 motion-reduce:[&_*]:transition-none" role="region" aria-roledescription="carousel" aria-label="Spiritual collections"
         onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)}
         onFocusCapture={() => setInteracting(true)}
         onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
-        <img className="absolute inset-0 h-full w-full object-cover" src={spiritualHero} alt="Brass diya, Ganesha idol, rudraksha mala and marigolds arranged on a warm stone altar" fetchPriority="high" />
+        <img className="absolute inset-0 h-full w-full object-cover object-[85%_center] md:object-center" src={spiritualHero} alt="Brass diya, Ganesha idol, rudraksha mala and marigolds arranged on a warm stone altar" fetchPriority="high" />
         <IncenseSmoke paused={paused} />
-        <div className="absolute inset-0 h-full w-full bg-[linear-gradient(90deg,#fff8eceb_0%,#fff8ecd9_32%,#fff8ec38_53%,transparent_70%)]" />
-        <div className="absolute top-[7%] left-[7%] flex items-center gap-[.65cqw] text-[#855420] [&>svg]:size-[2cqw] [&>svg]:stroke-[1.3] [&>span:first-of-type]:font-cinzel [&>span:first-of-type]:text-[1.65cqw] [&>span:first-of-type]:tracking-[.08em] max-[600px]:top-[5%] max-[600px]:left-[5%] max-[600px]:[&>span:first-of-type]:text-[2.2cqw] max-[600px]:[&>svg]:size-[2.6cqw]"><Flower2 aria-hidden="true" /><span>MantraVanni</span><span className="ml-[.7cqw] h-px w-[3.5cqw] bg-[#b89358]" /></div>
-        {banners.map((banner, index) => (
-          <div key={banner.eyebrow} className={`absolute top-[20%] left-[7%] w-[44%] transition-[opacity,transform,visibility] duration-[650ms] ease-[ease] max-[600px]:top-[19%] max-[600px]:left-[5%] max-[600px]:w-[49%] ${index === current ? "visible translate-y-0 opacity-100" : "invisible translate-y-[10px] opacity-0"}`} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${banners.length}`} aria-hidden={index !== current} inert={index !== current ? true : undefined}>
-            <p className="m-0 mb-[1.2cqw] flex items-center gap-[.7cqw] text-[.72cqw] font-semibold tracking-[.22em] text-[#855420] [&>span]:h-px [&>span]:w-[1.6cqw] [&>span]:bg-[#b57837] max-[600px]:mb-[1.1cqw] max-[600px]:text-[1.15cqw] max-[600px]:tracking-[.12em]"><span />{banner.eyebrow}</p>
-            <h2 className="m-0 font-serif text-[4.65cqw] font-medium leading-[1.08] tracking-[-.045em] text-[#39152b] [&>em]:font-medium [&>em]:text-[#943658] max-[600px]:text-[5.1cqw]">{banner.title}<br /><em>{banner.highlight}</em></h2>
-            <p className="mt-[1.2cqw] mb-[1.65cqw] max-w-[29cqw] text-[1cqw] leading-[1.7] text-[#643c50] max-[600px]:mt-[1.3cqw] max-[600px]:mb-[1.5cqw] max-[600px]:max-w-[40cqw] max-[600px]:text-[1.65cqw] max-[600px]:leading-[1.4]">{banner.description}</p>
-            <Link className="inline-flex items-center gap-[2cqw] rounded-[3px] border border-[#78264c] bg-[#78264c] px-[1.5cqw] py-[1cqw] text-[.86cqw] font-medium text-[#fff8eb] no-underline shadow-[0_5px_18px_#66321415] transition-[background,transform] duration-200 hover:-translate-y-[2px] hover:bg-[#541032] [&>svg]:size-[1.2cqw] max-[600px]:gap-[1.7cqw] max-[600px]:px-[1.8cqw] max-[600px]:py-[1.25cqw] max-[600px]:text-[1.6cqw] max-[600px]:[&>svg]:size-[2cqw]" to={banner.to}>{banner.action}<ArrowUpRight aria-hidden="true" /></Link>
-            <p className="mt-[1.1cqw] mb-0 text-[.67cqw] tracking-[.055em] text-[#8a7256] max-[600px]:hidden">{banner.note}</p>
-          </div>
-        ))}
-        <div className="absolute bottom-[4%] left-[7%] right-[4%] flex items-center justify-between max-[600px]:bottom-[1%] max-[600px]:left-[4%]">
-          <span className="font-serif text-[.85cqw] italic text-[#8d7254] max-[600px]:hidden">Rooted in faith. Chosen with love.</span>
-          <div className="flex items-center gap-[.5cqw] [&>button]:grid [&>button]:size-[2.4cqw] [&>button]:cursor-pointer [&>button]:place-items-center [&>button]:rounded-full [&>button]:border [&>button]:border-[#936d3c40] [&>button]:bg-[#fff9edc9] [&>button]:p-0 [&>button]:text-[#70421f] [&>button:hover]:bg-[#f2dbb3] [&>button>svg]:size-[1cqw] max-[600px]:gap-[.6cqw] max-[600px]:[&>button]:size-[5.5cqw] max-[600px]:[&>button]:bg-transparent max-[600px]:[&>button]:border-transparent max-[600px]:[&>button>svg]:size-[2.3cqw]">
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,transparent_30%,#fff8ec66_43%,#fff8eceb_56%,#fff8ecf5_100%)] md:bg-[linear-gradient(90deg,#fff8eceb_0%,#fff8ecd9_32%,#fff8ec38_53%,transparent_70%)]" />
+        <div className="relative mx-6 flex items-center gap-2 text-[#855420] max-md:pt-[clamp(12rem,62cqw,30rem)] md:absolute md:top-[7%] md:left-[7%] md:m-0 md:gap-[.65cqw]">
+          <Flower2 className="size-4 stroke-[1.3] md:size-[2cqw]" aria-hidden="true" />
+          <span className="font-cinzel text-sm tracking-[.08em] md:text-[1.65cqw]">MantraVanni</span>
+          <span className="ml-1 h-px w-7 bg-[#b89358] md:ml-[.7cqw] md:w-[3.5cqw]" />
+        </div>
+        <div className="relative mx-6 mt-3 grid md:absolute md:top-[20%] md:left-[7%] md:m-0 md:w-[44%]">
+          {banners.map((banner, index) => (
+            <div key={banner.eyebrow} className={`col-start-1 row-start-1 transition-[opacity,transform,visibility] duration-[650ms] ease-[ease] ${index === current ? "visible translate-y-0 opacity-100" : "invisible translate-y-[10px] opacity-0"}`} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${banners.length}`} aria-hidden={index !== current} inert={index !== current ? true : undefined}>
+              <p className="m-0 mb-2 flex items-center gap-2 text-[10px] font-semibold tracking-[.12em] text-[#855420] md:mb-[1.2cqw] md:gap-[.7cqw] md:text-[.72cqw] md:tracking-[.22em]"><span className="h-px w-4 bg-[#b57837] md:w-[1.6cqw]" />{banner.eyebrow}</p>
+              <h2 className="m-0 font-serif text-[clamp(2.125rem,10cqw,3.25rem)] font-medium leading-[1.08] tracking-[-.045em] text-[#39152b] md:text-[4.65cqw] [&>em]:font-medium [&>em]:text-[#943658]">{banner.title}<br /><em>{banner.highlight}</em></h2>
+              <p className="mt-2 mb-4 max-w-xs text-sm leading-relaxed text-[#643c50] md:mt-[1.2cqw] md:mb-[1.65cqw] md:max-w-[29cqw] md:text-[1cqw] md:leading-[1.7]">{banner.description}</p>
+              <Link className="inline-flex min-h-11 items-center gap-3 rounded-[3px] border border-[#78264c] bg-[#78264c] px-4 py-2 text-sm font-medium text-[#fff8eb] no-underline shadow-[0_5px_18px_#66321415] transition-[background,transform] duration-200 hover:-translate-y-[2px] hover:bg-[#541032] md:min-h-0 md:gap-[2cqw] md:px-[1.5cqw] md:py-[1cqw] md:text-[.86cqw]" to={banner.to}>{banner.action}<ArrowUpRight className="size-4 md:size-[1.2cqw]" aria-hidden="true" /></Link>
+              <p className="mt-[1.1cqw] mb-0 hidden text-[.67cqw] tracking-[.055em] text-[#8a7256] md:block">{banner.note}</p>
+            </div>
+          ))}
+        </div>
+        <div className="relative mx-6 mt-2 flex items-center justify-between pb-3 md:absolute md:bottom-[4%] md:left-[7%] md:right-[4%] md:m-0 md:pb-0">
+          <span className="hidden font-serif text-[.85cqw] italic text-[#8d7254] md:block">Rooted in faith. Chosen with love.</span>
+          <div className="flex items-center gap-1 md:gap-[.5cqw] [&>button]:grid [&>button]:size-9 [&>button]:cursor-pointer [&>button]:place-items-center [&>button]:rounded-full [&>button]:border [&>button]:border-[#936d3c40] [&>button]:bg-[#fff9edc9] [&>button]:p-0 [&>button]:text-[#70421f] [&>button:hover]:bg-[#f2dbb3] [&>button>svg]:size-4 md:[&>button]:size-[2.4cqw] md:[&>button>svg]:size-[1cqw]">
             <button type="button" onClick={() => moveSlide(-1)} aria-label="Previous banner"><ChevronLeft /></button>
-            <div className="flex items-center gap-[.25cqw] px-[.5cqw] [&>button]:grid [&>button]:h-[2.4cqw] [&>button]:w-[1.6cqw] [&>button]:cursor-pointer [&>button]:place-items-center [&>button]:border-0 [&>button]:bg-transparent [&>button]:p-0 [&>button>span]:block [&>button>span]:size-[.4cqw] [&>button>span]:rounded-[10px] [&>button>span]:bg-[#9d785665] [&>button>span]:transition-[width,background] [&>button>span]:duration-300 [&>button[aria-current=true]>span]:w-[1.5cqw] [&>button[aria-current=true]>span]:bg-[#91375e] max-[600px]:[&>button]:w-[3.5cqw] max-[600px]:[&>button]:h-[5.5cqw] max-[600px]:[&>button>span]:size-[.9cqw] max-[600px]:[&>button[aria-current=true]>span]:w-[2.8cqw]">{banners.map((banner, index) => (
+            <div className="flex items-center md:gap-[.25cqw] md:px-[.5cqw] [&>button]:grid [&>button]:h-9 [&>button]:w-7 [&>button]:cursor-pointer [&>button]:place-items-center [&>button]:border-0 [&>button]:bg-transparent [&>button]:p-0 [&>button>span]:block [&>button>span]:size-1.5 [&>button>span]:rounded-[10px] [&>button>span]:bg-[#9d785665] [&>button>span]:transition-[width,background] [&>button>span]:duration-300 [&>button[aria-current=true]>span]:w-4 [&>button[aria-current=true]>span]:bg-[#91375e] md:[&>button]:h-[2.4cqw] md:[&>button]:w-[1.6cqw] md:[&>button>span]:size-[.4cqw] md:[&>button[aria-current=true]>span]:w-[1.5cqw]">{banners.map((banner, index) => (
               <button key={banner.eyebrow} type="button" onClick={() => setCurrent(index)} aria-label={`Show banner ${index + 1}`} aria-current={current === index ? "true" : undefined}><span /></button>
             ))}</div>
             <button type="button" onClick={() => moveSlide(1)} aria-label="Next banner"><ChevronRight /></button>
             <button type="button" onClick={() => setPaused((previous) => !previous)} aria-label={paused ? "Play slideshow" : "Pause slideshow"}>{paused ? <Play /> : <Pause />}</button>
           </div>
-          <span className="text-[.85cqw] font-semibold text-[#744322] [&>span]:font-normal [&>span]:text-[#957858] max-[600px]:text-[1.8cqw]">0{current + 1}<span> / 0{banners.length}</span></span>
+          <span className="text-xs font-semibold text-[#744322] md:text-[.85cqw] [&>span]:font-normal [&>span]:text-[#957858]">0{current + 1}<span> / 0{banners.length}</span></span>
         </div>
       </div>
       <div className="hidden md:block border-t border-secondary-200 bg-brand-bg">

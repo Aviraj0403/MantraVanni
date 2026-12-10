@@ -52,7 +52,7 @@
 // }
 
 // _________________DYNAMIC CATEGORY SECTION USING API FETCH_________________
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";  // Import React Query hook
 import { getMenuCategories } from "../../services/categoryApi";  // API function for fetching categories
@@ -61,7 +61,7 @@ export default function MobileCategorySection() {
   const navigate = useNavigate();
 
   // Fetch categories using React Query
-  const { data: menuItems, isLoading, isError, error } = useQuery({
+  const { data: menuItems, isLoading, isError } = useQuery({
     queryKey: ["categories"],  // Query key
     queryFn: getMenuCategories,  // Fetch function
     onError: (err) => {
@@ -71,6 +71,8 @@ export default function MobileCategorySection() {
   const handleCategoryClick = (slug) => {
     navigate(`/${slug}`); // Navigate to dynamic category page using slug
   };
+
+  if (!isLoading && !isError && !menuItems?.length) return null;
 
   return (
     <div className="block md:hidden bg-brand-bg py-3 border-t border-b border-secondary-200">

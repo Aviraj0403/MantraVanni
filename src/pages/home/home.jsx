@@ -43,10 +43,10 @@ function Home() {
   return (
     <div className="bg-brand-bg min-h-screen">
       <FloatingNewArrival />
-      <MobileCategorySection />
       <div className="max-w-[1920px] mx-auto shadow-sm">
         <BannerSlider />
       </div>
+      <MobileCategorySection />
       <div className="px-0 sm:px-4 md:px-8 space-y-4 md:space-y-8 pb-12">
         <CategorySlider />
         <ComboSection />
