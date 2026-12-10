@@ -81,16 +81,16 @@ export default function DesktopHeader() {
           showTopBar ? "translate-y-0" : "-translate-y-full"
         }`}
       >
-        <div className="mx-auto flex w-full max-w-[1280px] items-center justify-center gap-14">
-          <p className="flex items-center gap-2 whitespace-nowrap">
-            <Sparkles size={13} className="text-secondary-300" />
+        <div className="mx-auto flex w-full max-w-[1280px] items-center justify-center gap-4 xl:gap-14">
+          <p className="min-w-0 truncate">
+            <Sparkles size={13} className="mr-2 inline-block text-secondary-300" />
             शुभ आरम्भ • Welcome to MantraVanni — Where Spirituality Meets Purity
           </p>
-          <a href={storeContact.telHref} className="flex items-center gap-2 whitespace-nowrap hover:underline">
+          <a href={storeContact.telHref} className="flex shrink-0 items-center gap-2 whitespace-nowrap hover:underline">
             <Phone size={13} className="text-secondary-200" />
             {storeContact.phone}
           </a>
-          <p className="flex items-center gap-2 whitespace-nowrap">
+          <p className="flex shrink-0 items-center gap-2 whitespace-nowrap">
             <Truck size={14} className="text-secondary-200" />
             {storeContact.address}
           </p>

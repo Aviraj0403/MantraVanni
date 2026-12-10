@@ -1,6 +1,6 @@
 const countryCode = "91";
 const phoneNumber = "9311086292";
-const address = "Chitrakoot Dham 210205";
+const address = "Maa Kamakhya Temple, Nilachal Hill, Kamakhya, Guwahati, Assam - 781010, India";
 
 export const storeContact = {
   phone: `+${countryCode} ${phoneNumber}`,
