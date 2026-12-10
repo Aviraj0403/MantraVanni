@@ -45,7 +45,7 @@ function PromoBannerInner() {
 
   return (
     <section id="promo-banner" className="bg-brand-bg px-3 py-5 sm:px-6 lg:px-5" aria-label="MantraVanni ritual collections">
-      <div className="relative mx-auto w-full overflow-hidden rounded-xl border border-[#b8976233] bg-[#102c2a] [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-[#e8c48d]"
+      <div className="relative mx-auto w-full overflow-hidden rounded-xl border border-[#b8976233] bg-[#3a112b] [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-[#e8c48d]"
         role="region" aria-roledescription="carousel" aria-label="Featured promotions"
         onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)}
         onFocusCapture={() => setInteracting(true)}

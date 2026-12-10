@@ -12,7 +12,7 @@ import useStoreProfile from "../../hooks/useStoreProfile";
  * IT Act 2000, DPDP Act 2023, Razorpay merchant requirements). It MUST be reviewed by a qualified
  * lawyer and adapted to the business (legal entity name, grievance officer, jurisdiction, actual
  * return window, shipping zones and data processors) before go-live. Store name, support email,
- * phone and address are read from the tenant's public settings (see hooks/useStoreProfile.js).
+ * phone and address are shared with the other storefront pages through useStoreProfile.
  */
 export default function PolicyLayout({ title, summary, path, lastUpdated, sections, children }) {
   const store = useStoreProfile();
@@ -106,7 +106,7 @@ export function ContactBlock({ store }) {
           {store.supportPhone && (
             <li className="flex items-center gap-2">
               <Phone size={14} aria-hidden="true" />
-              <a className="text-primary-700 hover:underline" href={`tel:${store.supportPhone.replace(/\s+/g, "")}`}>{store.supportPhone}</a>
+              <a className="text-primary-700 hover:underline" href={store.supportPhoneHref}>{store.supportPhone}</a>
             </li>
           )}
           {store.address && (

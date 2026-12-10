@@ -5,6 +5,7 @@ import TrackingTimeline from "../components/Shiprocket/TrackingTimeline";
 import OrderTrackingCard from "../components/Order/OrderTrackingCard";
 import OrderStatusBadge from "../components/Order/OrderStatusBadge";
 import useOrderTracking from "../hooks/useOrderTracking";
+import { supportWhatsAppUrl } from "../config/storeContact";
 
 export default function OrderDetails() {
   const { orderId } = useParams();
@@ -186,7 +187,7 @@ export default function OrderDetails() {
             <span className="text-[10px] font-black uppercase tracking-wide">Invoice</span>
           </button>
           <a
-            href={`https://wa.me/918510879296?text=Hi, I need help with my order ${order.orderID || order._id}`}
+            href={supportWhatsAppUrl(`Hi, I need help with my order ${order.orderID || order._id}`)}
             className="col-span-1 flex flex-col items-center gap-1.5 py-3.5 bg-brand-bg rounded-2xl border border-gray-100 shadow-sm text-brand-text hover:border-emerald-200 transition-all active:scale-95"
           >
             <MessageCircle size={18} className="text-emerald-500" />

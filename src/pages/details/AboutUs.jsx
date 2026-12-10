@@ -13,7 +13,7 @@ const values = [
 export default function AboutUs() {
   return (
     <main className="overflow-hidden bg-brand-bg text-[#513b2c] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-[#b58c58]">
-      <section className="relative isolate flex min-h-[440px] items-center overflow-hidden bg-[#51241f] sm:min-h-[500px] lg:min-h-[550px]" aria-labelledby="about-heading">
+      <section className="relative isolate flex min-h-[440px] items-center overflow-hidden bg-[#541032] sm:min-h-[500px] lg:min-h-[550px]" aria-labelledby="about-heading">
         <img src={aboutHero} alt="A glowing brass diya, rudraksha mala and incense arranged on a sandstone plinth against a deep maroon backdrop" className="absolute inset-0 -z-20 h-full w-full object-cover object-[68%_center] sm:object-center" fetchPriority="high" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#32150fe8_0%,#3b1913c4_35%,#3b19134d_65%,transparent_100%)]" />
         <div className="mx-auto w-full max-w-[1280px] px-5 pb-16 pt-24 sm:px-8 lg:px-10">
@@ -62,7 +62,7 @@ export default function AboutUs() {
         </section>
       </div>
 
-      <section className="relative isolate overflow-hidden bg-[#303a2f] px-5 py-12 sm:px-8 sm:py-16 lg:py-20" aria-labelledby="about-purpose-heading">
+      <section className="relative isolate overflow-hidden bg-[#41152e] px-5 py-12 sm:px-8 sm:py-16 lg:py-20" aria-labelledby="about-purpose-heading">
         <Sun className="pointer-events-none absolute -left-24 -top-20 -z-10 size-[400px] text-[#bcc79d]/5" strokeWidth={0.5} aria-hidden="true" />
         <div className="mx-auto grid max-w-[1200px] gap-9 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
           <div><p className="mb-5 text-[9px] font-medium tracking-[.22em] text-[#bdc6a7] sm:text-[10px]">A PURPOSE WE COME BACK TO</p><h2 id="about-purpose-heading" className="font-serif text-[34px] font-normal leading-[1.15] tracking-[-.03em] text-[#f3eedf] sm:text-[46px]">More connection.<br /><em className="font-normal text-[#c1cea7]">In the everyday.</em></h2></div>

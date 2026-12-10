@@ -30,7 +30,7 @@ const reasons = [
 export default function WhyChooseUs() {
   return (
     <section className="px-3 pb-10 sm:px-6 lg:px-5" aria-labelledby="why-mantravanni-heading">
-      <div className="relative mx-auto overflow-hidden rounded-[24px] border border-[#e8ddcd] bg-[#f5f0e7] px-5 py-7 sm:rounded-[32px] sm:px-8 sm:py-10 lg:px-12 lg:py-12 xl:px-16">
+      <div className="relative mx-auto overflow-hidden rounded-[24px] border border-[#e9cbd4] bg-[#f7e0e7] px-5 py-7 sm:rounded-[32px] sm:px-8 sm:py-10 lg:px-12 lg:py-12 xl:px-16">
         <div className="mb-7 flex items-center gap-4 sm:mb-10">
           <span className="size-1.5 shrink-0 rounded-full bg-[#a75735]" aria-hidden="true" />
           <p className="text-[9px] font-medium tracking-[.2em] text-[#795d49] sm:text-[10px]">THE MANTRAVANNI WAY</p>
@@ -41,7 +41,7 @@ export default function WhyChooseUs() {
         <div className="grid min-w-0 grid-cols-1 items-center gap-8 md:grid-cols-[.85fr_1.15fr] md:gap-9 lg:gap-14 xl:gap-20">
           <figure className="relative mx-auto min-w-0 w-full max-w-[460px] md:mx-0">
             <div className="absolute -inset-2 rounded-t-[220px] rounded-b-[20px] border border-[#c9af8c]/60 sm:-inset-3" aria-hidden="true" />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-t-[210px] rounded-b-xl bg-[#dfcbb4]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-t-[210px] rounded-b-xl bg-[#e8bdd0]">
               <img src={ritualCraftImage} alt="Hands gently arranging terracotta diyas beside cotton wicks and marigold petals on a sunlit worktable" className="h-full w-full object-cover" loading="lazy" width="1024" height="1280" />
               <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#352419]/65 to-transparent" aria-hidden="true" />
               <figcaption className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-3 text-[#fff5e5] sm:bottom-8 sm:left-8 sm:right-8">
@@ -69,7 +69,7 @@ export default function WhyChooseUs() {
               ))}
             </div>
 
-            <Link to="/#categories" className="mt-7 inline-flex items-center gap-5 rounded-full bg-[#85452f] px-6 py-3.5 text-xs font-medium text-[#fff5e7] transition-colors hover:bg-[#683320] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#85452f] lg:mt-8">
+            <Link to="/#categories" className="mt-7 inline-flex items-center gap-5 rounded-full bg-[#78264c] px-6 py-3.5 text-xs font-medium text-[#fff5e7] transition-colors hover:bg-[#541032] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#78264c] lg:mt-8">
               Find something meaningful<ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>

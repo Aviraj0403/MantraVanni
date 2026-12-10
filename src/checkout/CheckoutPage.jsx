@@ -684,7 +684,7 @@ export default function CheckoutPage() {
           email: user?.email,
           contact: selectedAddress?.phoneNumber,
         },
-        theme: { color: "#D35400" },
+        theme: { color: "#8b2b55" },
         retry: { enabled: false },
         send_sms_hash: true,
         remember_customer: false,

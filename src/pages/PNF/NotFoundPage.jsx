@@ -61,7 +61,7 @@ const styles = {
     padding: "20px",
     maxWidth: "500px",
     textAlign: "center",
-    backgroundColor: "#8B1E1E", // Marine blue-green background for the content
+    backgroundColor: "#761c47", // Marine blue-green background for the content
     borderRadius: "10px", // Rounded corners for content box
     boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.3)", // Shadow for better separation
   },
@@ -80,7 +80,7 @@ const styles = {
   button: {
     display: "inline-block",
     padding: "12px 24px",
-    background: "#E67E22", // Button color for consistency
+    background: "#91375e", // Button color for consistency
     color: "#fff",
     textDecoration: "none",
     borderRadius: "8px",
@@ -91,7 +91,7 @@ const styles = {
 
 // Hover effect for the button
 styles.button["&:hover"] = {
-  background: "#C96217", // Darker orange shade for hover effect
+  background: "#78264c", // Darker orange shade for hover effect
 };
 
 export default NotFoundPage;

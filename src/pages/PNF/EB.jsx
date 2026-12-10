@@ -85,7 +85,7 @@ const styles = {
   title: {
     fontSize: "2rem", // Larger font size for emphasis
     fontWeight: "700",
-    color: "#8B1E1E", // Sacred maroon for the title
+    color: "#761c47", // Sacred maroon for the title
     marginBottom: "15px",
     fontFamily: "'Playfair Display', serif",
   },
@@ -98,7 +98,7 @@ const styles = {
   button: {
     display: "inline-block",
     padding: "12px 24px",
-    background: "#8B1E1E", // Sacred maroon button color
+    background: "#761c47", // Sacred maroon button color
     color: "#fff",
     textDecoration: "none",
     borderRadius: "8px",

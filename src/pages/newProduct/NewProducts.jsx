@@ -27,7 +27,7 @@ const NewProducts = () => {
   if (isLoading) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center bg-[#fbf7f1]">
-        <div className="text-lg font-medium text-[#E67E22]">Awakening the Divine Collection...</div>
+        <div className="text-lg font-medium text-[#91375e]">Awakening the Divine Collection...</div>
       </div>
     );
   }
@@ -50,13 +50,13 @@ const NewProducts = () => {
         
         {/* Header Section */}
         <div className="mb-12 text-center">
-          <h2 className="font-serif text-3xl font-bold text-[#E67E22] sm:text-4xl">
+          <h2 className="font-serif text-3xl font-bold text-[#91375e] sm:text-4xl">
             Our Divine Collection
           </h2>
           <div className="mx-auto mt-4 flex items-center justify-center gap-2">
-            <div className="h-px w-12 bg-[#E67E22]/40"></div>
-            <div className="h-2 w-2 rotate-45 bg-[#E67E22]"></div>
-            <div className="h-px w-12 bg-[#E67E22]/40"></div>
+            <div className="h-px w-12 bg-[#91375e]/40"></div>
+            <div className="h-2 w-2 rotate-45 bg-[#91375e]"></div>
+            <div className="h-px w-12 bg-[#91375e]/40"></div>
           </div>
           <p className="mt-4 text-sm font-medium text-[#5c4a3d] max-w-2xl mx-auto">
             Explore our extensive range of authentic spiritual products carefully curated to bring peace, prosperity, and positive energy to your life.
@@ -76,9 +76,9 @@ const NewProducts = () => {
 
         {(productsData?.pagination?.totalPages || 1) > 1 && (
           <nav aria-label="Pagination" className="mt-10 flex items-center justify-center gap-4 text-sm font-semibold text-[#5c4a3d]">
-            <button type="button" disabled={page <= 1} onClick={() => setPage((p) => p - 1)} className="rounded-lg border border-[#E67E22]/40 px-4 py-2 disabled:opacity-40">Previous</button>
+            <button type="button" disabled={page <= 1} onClick={() => setPage((p) => p - 1)} className="rounded-lg border border-[#91375e]/40 px-4 py-2 disabled:opacity-40">Previous</button>
             <span>{page} / {productsData.pagination.totalPages}</span>
-            <button type="button" disabled={page >= productsData.pagination.totalPages} onClick={() => setPage((p) => p + 1)} className="rounded-lg border border-[#E67E22]/40 px-4 py-2 disabled:opacity-40">Next</button>
+            <button type="button" disabled={page >= productsData.pagination.totalPages} onClick={() => setPage((p) => p + 1)} className="rounded-lg border border-[#91375e]/40 px-4 py-2 disabled:opacity-40">Next</button>
           </nav>
         )}
 

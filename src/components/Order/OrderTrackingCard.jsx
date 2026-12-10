@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import Axios from "../../utils/Axios";
 import OrderStatusBadge from "./OrderStatusBadge";
+import { supportWhatsAppUrl } from "../../config/storeContact";
 import TrackingTimeline from "../Shiprocket/TrackingTimeline";
 
 /* ─────────────────────────────────────────────────────────
@@ -328,7 +329,7 @@ const OrderTrackingCard = ({ order }) => {
         {/* CTA buttons */}
         <div className="flex flex-col sm:flex-row gap-3 pt-2">
           <a
-            href={`https://wa.me/91XXXXXXXXXX?text=Help with order ${order.orderID || order._id}`}
+            href={supportWhatsAppUrl(`Help with order ${order.orderID || order._id}`)}
             className="flex-1 flex items-center justify-center gap-2 px-5 py-3.5 bg-emerald-500 text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-emerald-600 transition-all shadow-md shadow-emerald-100 active:scale-95"
           >
             <MessageCircle size={16} />

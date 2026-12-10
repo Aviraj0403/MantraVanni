@@ -222,20 +222,16 @@ const SignInPage = () => {
   return (
     <section className="signin-page" aria-labelledby="signin-title">
       <div className="signin-shell">
-        <nav className="signin-nav" aria-label="Sign-in navigation">
-          <Link to="/" className="signin-brand">
-            <span className="signin-brand-mark" aria-hidden="true"><Flame size={21} strokeWidth={1.55} /></span>
-            MantraVanni
-          </Link>
-          <Link to="/" className="signin-back"><ArrowLeft size={16} /> Back to shop</Link>
-        </nav>
-
-        <SignInVisual />
+        <Link to="/" className="signin-back"><ArrowLeft size={16} aria-hidden="true" /> Back to shop</Link>
 
         <div className="signin-content">
           <div className="signin-content-inner">
             <header className="signin-heading">
-              <h1 id="signin-title">Welcome back<span>.</span></h1>
+              <Link to="/" className="signin-brand">
+                <span className="signin-brand-mark" aria-hidden="true"><Flame size={21} strokeWidth={1.55} /></span>
+                MantraVanni
+              </Link>
+              <h1 id="signin-title">Welcome back</h1>
               <p>Sign in to your MantraVanni account.</p>
             </header>
 
@@ -308,11 +304,12 @@ const SignInPage = () => {
             </button>
 
             <p className="signin-signup">New to MantraVanni? <Link to="/signup">Create an account <ArrowUpRight size={14} aria-hidden="true" /></Link></p>
+            <p className="signin-legal">
+              By continuing, you agree to our <Link to="/terms-and-conditions">Terms</Link> and <Link to="/privacy-policy">Privacy Policy</Link>.
+            </p>
           </div>
         </div>
-        <p className="signin-legal">
-          By continuing, you agree to our <Link to="/terms-and-conditions">Terms</Link> and <Link to="/privacy-policy">Privacy Policy</Link>.
-        </p>
+        <SignInVisual />
       </div>
     </section>
   );

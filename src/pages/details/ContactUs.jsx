@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import useStoreProfile from "../../hooks/useStoreProfile";
 import usePageMeta from "../../hooks/usePageMeta";
+import { storeContact } from "../../config/storeContact";
 import { ArrowUpRight, ChevronRight, Phone, Mail, Clock, MapPin, Flower2, MessageCircle, Package, Gift, Check } from "lucide-react";
 
 const inputClass = "mt-2 w-full rounded-xl border border-[#e5d9ca] bg-[#fcfaf6] px-4 py-3 text-sm text-[#4b382b] outline-none transition placeholder:text-[#b4a18d] hover:border-[#cdb69d] focus:border-[#a66542] focus:ring-2 focus:ring-[#a66542]/10";
@@ -10,10 +11,7 @@ export default function ContactUs() {
   const [draftReady, setDraftReady] = useState(false);
   const store = useStoreProfile();
   usePageMeta({ title: `Contact Us | ${store.name}`, description: `Get in touch with ${store.name} for order help, product questions and support.`, canonical: "/contact-us" });
-  // Tenant settings first; the previous literals remain as a fallback until the settings carry them.
   const email = store.supportEmail || "support@mantravanni.com";
-  const phone = store.supportPhone || "+91 8510879296";
-  const phoneHref = phone.replace(/s+/g, "");
 
   const composeMessage = (event) => {
     event.preventDefault();
@@ -42,8 +40,8 @@ export default function ContactUs() {
 
       <div className="mx-auto max-w-[1280px] px-5 pb-12 sm:px-8 sm:pb-16 lg:px-10">
         <div className="grid grid-cols-1 gap-3 py-7 sm:gap-4 sm:py-9 md:grid-cols-3">
-          <a href={`tel:${phoneHref}`} className="group flex items-center gap-4 rounded-2xl border border-[#e7dccd] bg-[#fffdf9] px-5 py-5 transition-colors hover:border-[#bfa07e]">
-            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#f1e5d5] text-[#986a47]"><Phone size={18} strokeWidth={1.5} aria-hidden="true" /></span><div className="min-w-0 flex-1"><p className="mb-1 text-[9px] tracking-[.15em] text-[#a38a72]">GIVE US A CALL</p><p className="text-sm font-medium text-[#59412d]">{phone}</p></div><ArrowUpRight size={15} className="shrink-0 text-[#a98966]" aria-hidden="true" />
+          <a href={store.supportPhoneHref} className="group flex items-center gap-4 rounded-2xl border border-[#e7dccd] bg-[#fffdf9] px-5 py-5 transition-colors hover:border-[#bfa07e]">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#f1e5d5] text-[#986a47]"><Phone size={18} strokeWidth={1.5} aria-hidden="true" /></span><div className="min-w-0 flex-1"><p className="mb-1 text-[9px] tracking-[.15em] text-[#a38a72]">GIVE US A CALL</p><p className="text-sm font-medium text-[#59412d]">{store.supportPhone}</p></div><ArrowUpRight size={15} className="shrink-0 text-[#a98966]" aria-hidden="true" />
           </a>
           <a href={`mailto:${email}`} className="group flex min-w-0 items-center gap-4 rounded-2xl border border-[#e7dccd] bg-[#fffdf9] px-5 py-5 transition-colors hover:border-[#bfa07e]">
             <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#e8ebdf] text-[#747b53]"><Mail size={18} strokeWidth={1.5} aria-hidden="true" /></span><div className="min-w-0 flex-1"><p className="mb-1 text-[9px] tracking-[.15em] text-[#a38a72]">DROP US A NOTE</p><p className="break-all text-[12px] font-medium text-[#59412d]">{email}</p></div><ArrowUpRight size={15} className="shrink-0 text-[#a98966]" aria-hidden="true" />
@@ -79,13 +77,12 @@ export default function ContactUs() {
           </div>
 
           <div className="flex min-w-0 flex-col gap-5">
-            <div className="rounded-[24px] bg-[#eee4d5] p-6 sm:p-7"><div className="mb-3 flex items-center gap-2 text-[9px] font-medium tracking-[.18em] text-[#a37852]"><MapPin size={14} aria-hidden="true" />FIND US IN DELHI</div><h2 className="font-serif text-[26px] font-normal text-[#59402c]">Rooted here. Connected to you.</h2><p className="mt-3 max-w-[340px] text-xs leading-6 text-[#90765e]">GF 58, Pocket 13, Rohini Sector 24,<br />Near Babosa Mandir, Delhi.</p></div>
-            {/* Existing Google Maps embed preserved. */}
+            <div className="rounded-[24px] bg-[#eee4d5] p-6 sm:p-7"><div className="mb-3 flex items-center gap-2 text-[9px] font-medium tracking-[.18em] text-[#a37852]"><MapPin size={14} aria-hidden="true" />OUR LOCATION</div><h2 className="font-serif text-[26px] font-normal text-[#59402c]">Rooted here. Connected to you.</h2><p className="mt-3 max-w-[340px] text-xs leading-6 text-[#90765e]">{store.address}</p></div>
             <div className="rounded-2xl overflow-hidden shadow-xl">
               <iframe
-                title="Map showing our location"
+                title={`Map of ${store.address}`}
                 className="w-full h-full min-h-[400px]"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14014.711338103568!2d77.205294!3d28.628901!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd35d8e9c0cd%3A0x4ff7c8b8c6fe4894!2sNew%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                src={storeContact.mapUrl}
                 allowFullScreen=""
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowUpRight, ChevronDown, ChevronRight, CircleUserRound, Flower2, Heart, Home, LogOut, MessageCircle, PackageSearch, Search, ShoppingBag, Sparkles, Tag, Wallet, X } from "lucide-react";
 import BrandMark from "../BrandMark";
 
-const rowClass = "flex min-h-12 items-center gap-3 rounded-xl px-3 py-3 text-[15px] text-[#725a47] transition-colors hover:bg-[#eee5d7] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#a17a55]";
+const rowClass = "flex min-h-12 items-center gap-3 rounded-xl px-3 py-3 text-[15px] text-[#725a47] transition-colors hover:bg-[#f3e0e6] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#a17a55]";
 
 export default function MobileMenuDrawer({ open, onClose, onProfileClick, onLogout, user, categories, loading, error, combosOn, wishlistOn, walletOn }) {
   const drawerRef = useRef(null);
@@ -49,14 +49,14 @@ export default function MobileMenuDrawer({ open, onClose, onProfileClick, onLogo
         className={`fixed inset-0 z-[100] bg-[#231d17]/55 backdrop-blur-[5px] transition-opacity duration-300 motion-reduce:transition-none ${open ? "opacity-100" : "pointer-events-none opacity-0"}`} />
       <aside id="mobile-navigation-drawer" ref={drawerRef} role="dialog" aria-modal={open ? true : undefined} aria-label="MantraVanni navigation" aria-hidden={!open} inert={!open ? true : undefined}
         onClick={(event) => { if (event.target.closest("a")) closeMenu(); }}
-        className={`fixed inset-y-0 left-0 z-[110] flex h-dvh w-[92vw] max-w-[400px] flex-col overflow-hidden rounded-r-[28px] bg-[#faf6ed] shadow-[20px_0_80px_#21180e40] transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-[#a17a55] ${open ? "translate-x-0 opacity-100" : "pointer-events-none -translate-x-full opacity-0"}`}>
+        className={`fixed inset-y-0 left-0 z-[110] flex h-dvh w-[92vw] max-w-[400px] flex-col overflow-hidden rounded-r-[28px] bg-[#fff3f2] shadow-[20px_0_80px_#21180e40] transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-[#a17a55] ${open ? "translate-x-0 opacity-100" : "pointer-events-none -translate-x-full opacity-0"}`}>
         <div className="shrink-0 border-b border-[#e6d9c6] px-5 pb-4 pt-[max(20px,env(safe-area-inset-top))]">
           <div className="flex items-center justify-between gap-3"><BrandMark size="sm" className="w-fit" /><button ref={closeRef} type="button" onClick={closeMenu} aria-label="Close menu" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-[#dfd0bb] bg-[#fffaf1] text-[#9c7551] transition-colors hover:bg-[#ecdfcc]"><X size={20} strokeWidth={1.6} /></button></div>
           <Link to="/search" className="mt-5 flex min-h-12 items-center gap-3 rounded-full border border-[#e4d7c4] bg-[#fffdf8] px-4 text-sm text-[#9b866d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a17a55]"><Search size={18} strokeWidth={1.5} className="text-[#9b7c58]" aria-hidden="true" /><span className="flex-1">Find your everyday essentials</span><ArrowUpRight size={15} aria-hidden="true" /></Link>
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-5 [scrollbar-width:thin] [scrollbar-color:#d7c3a7_transparent]">
-          <button type="button" onClick={onProfileClick} className="relative isolate flex w-full cursor-pointer items-center gap-3 overflow-hidden rounded-[20px] bg-[#2b211c] p-4 text-left text-[#f4f0df]">
+          <button type="button" onClick={onProfileClick} className="relative isolate flex w-full cursor-pointer items-center gap-3 overflow-hidden rounded-[20px] bg-[#321024] p-4 text-left text-[#f4f0df]">
             <Flower2 size={115} strokeWidth={0.6} className="pointer-events-none absolute -right-8 -top-5 -z-10 text-[#e1c39a]/10" aria-hidden="true" />
             <span className="grid size-11 shrink-0 place-items-center rounded-full border border-[#d7b88b]/25 bg-[#f4eedc]/10"><CircleUserRound size={24} strokeWidth={1.3} className="text-[#dfc6a1]" aria-hidden="true" /></span><span className="min-w-0 flex-1"><span className="block truncate font-serif text-xl">{user ? `Namaste, ${name.split(" ")[0]}` : "Namaste."}</span><span className="mt-1 block text-sm text-[#c5b5a1]">{user ? "Your account & orders" : "Sign in or join us"}</span></span><ChevronRight size={18} className="shrink-0 text-[#e3c79f]" aria-hidden="true" />
           </button>
@@ -80,7 +80,7 @@ export default function MobileMenuDrawer({ open, onClose, onProfileClick, onLogo
                 const active = location.pathname === `/${item.slug}` || location.pathname.startsWith(`/${item.slug}/`);
                 return <li key={key} className={`overflow-hidden rounded-xl ${isOpen || active ? "bg-[#eee4d5]" : ""}`}>
                   <button type="button" aria-expanded={hasChildren ? isOpen : undefined} aria-controls={hasChildren ? `drawer-category-${index}` : undefined}
-                    className={`flex min-h-[54px] w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[15px] font-medium transition-colors hover:bg-[#eee5d7] ${active ? "text-[#905c34]" : "text-[#715942]"}`}
+                    className={`flex min-h-[54px] w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[15px] font-medium transition-colors hover:bg-[#f3e0e6] ${active ? "text-[#905c34]" : "text-[#715942]"}`}
                     onClick={() => { if (hasChildren) setExpanded(isOpen ? null : key); else { closeMenu(); navigate(`/${item.slug}`); } }}>
                     <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-[#d8c3a8]/50 bg-[#fff9ed]/65 text-[#ae8c62]"><Flower2 size={18} strokeWidth={1.2} aria-hidden="true" /></span><span className="min-w-0 flex-1 break-words">{item.name}</span>{hasChildren ? <ChevronDown size={17} className={`shrink-0 text-[#ab8c66] transition-transform motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" /> : <ChevronRight size={16} className="shrink-0 text-[#ab8c66]" aria-hidden="true" />}
                   </button>
@@ -102,7 +102,7 @@ export default function MobileMenuDrawer({ open, onClose, onProfileClick, onLogo
           <p className="mt-6 text-center font-serif text-sm italic text-[#ae967a]">Rooted in faith. Chosen with love.</p>
         </div>
 
-        <Link to="/contact-us" className="flex shrink-0 items-center gap-3 border-t border-[#e1d3bf] bg-[#eee5d6] px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-4 text-sm text-[#806346]"><span className="grid size-9 shrink-0 place-items-center rounded-full border border-[#d8c3a8] bg-[#faf2e4]"><MessageCircle size={18} strokeWidth={1.4} aria-hidden="true" /></span><span className="flex-1"><span className="block font-medium">A little help?</span><span className="mt-0.5 block text-xs text-[#a28a6b]">Let's find your next step together.</span></span><ArrowUpRight size={18} aria-hidden="true" /></Link>
+        <Link to="/contact-us" className="flex shrink-0 items-center gap-3 border-t border-[#e1d3bf] bg-[#f2dce4] px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-4 text-sm text-[#806346]"><span className="grid size-9 shrink-0 place-items-center rounded-full border border-[#d8c3a8] bg-[#faf2e4]"><MessageCircle size={18} strokeWidth={1.4} aria-hidden="true" /></span><span className="flex-1"><span className="block font-medium">A little help?</span><span className="mt-0.5 block text-xs text-[#a28a6b]">Let's find your next step together.</span></span><ArrowUpRight size={18} aria-hidden="true" /></Link>
       </aside>
     </>
   );

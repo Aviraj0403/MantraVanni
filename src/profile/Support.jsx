@@ -1,13 +1,9 @@
 import React from "react";
 import { Smile } from "lucide-react";
+import { supportWhatsAppUrl } from "../config/storeContact";
 
 export default function Support() {
-  // Define the WhatsApp number and message
-  const whatsappNumber = "+918510879296"; // Remove any "+" sign and spaces
-  const message = "How can I help you?";
-
-  // Create the WhatsApp link
-  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  const whatsappLink = supportWhatsAppUrl("How can I help you?");
 
   return (
     <div>

@@ -1,45 +1,47 @@
 @import "tailwindcss";
 
 @theme {
-  /* MantraVanni spiritual palette */
-  --color-primary-50: #FFF9F0;
-  --color-primary-100: #FDE8D4;
-  --color-primary-200: #F9CDA8;
-  --color-primary-300: #F4AD76;
-  --color-primary-400: #EE9248;
-  --color-primary-500: #E67E22; /* Primary Saffron / Turmeric */
-  --color-primary-600: #C96217;
-  --color-primary-700: #A64C12;
-  --color-primary-800: #7B360F;
-  --color-primary-900: #4A200B;
+  /* Rose, plum and antique gold */
+  --color-primary-50: #FFF4F5;
+  --color-primary-100: #F8E1E8;
+  --color-primary-200: #EFC4D3;
+  --color-primary-300: #DFA0B9;
+  --color-primary-400: #BC6D8F;
+  --color-primary-500: #91375E;
+  --color-primary-600: #78264C;
+  --color-primary-700: #631C3F;
+  --color-primary-800: #47142F;
+  --color-primary-900: #321024;
 
-  --color-secondary-50: #FFF9E6;
-  --color-secondary-100: #F9EDBF;
-  --color-secondary-200: #F1DB83;
-  --color-secondary-300: #E6C454;
-  --color-secondary-400: #DDB63F;
-  --color-secondary-500: #D4AF37; /* Secondary Sacred Gold */
-  --color-secondary-600: #B68D24;
-  --color-secondary-700: #8F6B1C;
-  --color-secondary-800: #684C17;
-  --color-secondary-900: #3E2D10;
+  --color-secondary-50: #FFF8E8;
+  --color-secondary-100: #FBEACA;
+  --color-secondary-200: #F5DBA8;
+  --color-secondary-300: #EFC983;
+  --color-secondary-400: #DDB067;
+  --color-secondary-500: #C58F45;
+  --color-secondary-600: #A97332;
+  --color-secondary-700: #855420;
+  --color-secondary-800: #633C18;
+  --color-secondary-900: #42260F;
 
-  --color-accent-50: #FFF0EE;
-  --color-accent-100: #F9D9D5;
-  --color-accent-200: #ECB1AA;
-  --color-accent-300: #DC8178;
-  --color-accent-400: #C95047;
-  --color-accent-500: #8B1E1E; /* Accent Sacred Crimson/Maroon */
-  --color-accent-600: #741818;
-  --color-accent-700: #5D1414;
-  --color-accent-800: #451010;
-  --color-accent-900: #2B0B0B;
+  --color-accent-50: #FFF2F5;
+  --color-accent-100: #F7DBE5;
+  --color-accent-200: #EDBDCF;
+  --color-accent-300: #D991AF;
+  --color-accent-400: #B55B80;
+  --color-accent-500: #761C47;
+  --color-accent-600: #66143C;
+  --color-accent-700: #541032;
+  --color-accent-800: #431029;
+  --color-accent-900: #300C20;
   
-  --color-brand-bg: #E9EFE3;   /* Pale sage */
-  --color-brand-text: #3E2723; /* Deep Earth Brown */
+  --color-brand-bg: #FAEAEF;
+  --color-brand-paper: #FFF6F1;
+  --color-brand-dark: #321024;
+  --color-brand-text: #39152B;
   
-  --color-secondary: #D4AF37;
-  --color-accent: #8B1E1E;
+  --color-secondary: var(--color-secondary-500);
+  --color-accent: var(--color-accent-500);
   
   /* Premium Typography */
   --font-serif: 'Playfair Display', serif;
@@ -64,26 +66,26 @@
 @layer utilities {
   /* Premium divine gradients based on the brand palette */
   .divine-gradient {
-    background: linear-gradient(135deg, #3E2723 0%, #8B1E1E 34%, #E67E22 72%, #D4AF37 100%);
+    background: linear-gradient(135deg, var(--color-brand-dark) 0%, var(--color-accent) 34%, var(--color-primary-400) 72%, var(--color-secondary) 100%);
   }
   
   .saffron-gradient {
-    background: linear-gradient(135deg, #E67E22 0%, #8B1E1E 100%);
+    background: linear-gradient(135deg, var(--color-primary-500) 0%, var(--color-accent-700) 100%);
   }
 
   .primary-gradient {
-    background: linear-gradient(135deg, #FFF9F0 0%, #D4AF37 36%, #E67E22 70%, #8B1E1E 100%);
+    background: linear-gradient(135deg, var(--color-brand-paper) 0%, var(--color-secondary) 36%, var(--color-primary-500) 70%, var(--color-accent) 100%);
   }
   
   .glass-card-spiritual {
-    background: rgba(255, 249, 240, 0.76);
+    background: rgba(255, 246, 241, 0.76);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(212, 175, 55, 0.28);
-    box-shadow: 0 10px 40px rgba(139, 30, 30, 0.08);
+    border: 1px solid rgba(197, 143, 69, 0.28);
+    box-shadow: 0 10px 40px rgba(118, 28, 71, 0.08);
   }
   
   .text-glow-primary {
-    text-shadow: 0 0 15px rgba(230, 126, 34, 0.45), 0 0 28px rgba(212, 175, 55, 0.28);
+    text-shadow: 0 0 15px rgba(145, 55, 94, 0.45), 0 0 28px rgba(197, 143, 69, 0.28);
   }
 
   /* Realistic 3D Depth & Embossed Golden Utilities */
@@ -92,30 +94,30 @@
     transform-style: preserve-3d;
     box-shadow: 
       0 10px 25px -5px rgba(62, 39, 35, 0.08),
-      0 8px 10px -6px rgba(139, 30, 30, 0.06),
+      0 8px 10px -6px rgba(118, 28, 71, 0.06),
       inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
   }
 
   .card-3d:hover {
     transform: translateY(-8px) scale(1.015) rotateX(2deg);
     box-shadow: 
-      0 25px 45px -10px rgba(139, 30, 30, 0.18),
-      0 15px 20px -8px rgba(230, 126, 34, 0.25),
-      0 0 30px 2px rgba(212, 175, 55, 0.25),
+      0 25px 45px -10px rgba(118, 28, 71, 0.18),
+      0 15px 20px -8px rgba(145, 55, 94, 0.25),
+      0 0 30px 2px rgba(197, 143, 69, 0.25),
       inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
   }
 
   .gold-emboss-3d {
-    background: linear-gradient(180deg, #FFE8B0 0%, #D4AF37 50%, #8F6B1C 100%);
+    background: linear-gradient(180deg, #ffe6b7 0%, var(--color-secondary) 50%, var(--color-secondary-700) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0px 2px 3px rgba(62, 39, 35, 0.35)) drop-shadow(0px 0px 10px rgba(212, 175, 55, 0.5));
+    filter: drop-shadow(0px 2px 3px rgba(62, 39, 35, 0.35)) drop-shadow(0px 0px 10px rgba(197, 143, 69, 0.5));
   }
 
   .divine-3d-glow {
     box-shadow: 
-      0 20px 50px -10px rgba(230, 126, 34, 0.3),
-      0 10px 20px -5px rgba(212, 175, 55, 0.4),
+      0 20px 50px -10px rgba(145, 55, 94, 0.3),
+      0 10px 20px -5px rgba(197, 143, 69, 0.4),
       inset 0 1px 2px rgba(255, 255, 255, 0.6);
   }
 
