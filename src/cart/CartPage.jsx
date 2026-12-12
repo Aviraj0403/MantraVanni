@@ -36,7 +36,7 @@ export default function CartPage() {
   } = useCartActions();
 
   // console.log("Cart Items:", cartItems); // Debugging
-  const { cartSyncing, user } = useAuth();
+  const { cartSyncing } = useAuth();
 
   // Shipping is priced by the server (product weight + address) at checkout; no estimate is shown here.
 
@@ -317,29 +317,14 @@ export default function CartPage() {
               </div>
             </div>
             <button
-              onClick={() => {
-                if (!user) {
-                  // If the user is not logged in, redirect to login page
-                  navigate("/signin?redirect=/cart", {
-                    // Redirect back to cart after successful login
-                    state: { from: "/cart" },
-                  });
-                } else {
-                  // Proceed to checkout if the user is logged in
-                  // Checkout re-prices the cart on the server; only the coupon code and the
-                  // cart-page estimate (used for the "prices updated" notice) are passed along.
-                  navigate("/checkout", {
-                    state: {
-                      appliedCoupon: coupon.applied ? coupon : null,
-                    },
-                  });
-                }
-              }}
+              onClick={() => navigate("/checkout/address", {
+                state: { appliedCoupon: coupon.applied ? coupon : null },
+              })}
               disabled={cartItems.length === 0 || loading}
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#8b2b55] py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(105,3,12,0.22)] transition hover:bg-[#651a3f] active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-[#c8bbb5] disabled:shadow-none"
->
-<ShieldCheck size={18} /> Proceed to Checkout
-</button>
+            >
+              <ShieldCheck size={18} /> Proceed to Checkout
+            </button>
 
 
 

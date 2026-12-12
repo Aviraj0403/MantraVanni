@@ -54,7 +54,7 @@ const router = createBrowserRouter([
 
       { path: "/cart", element: <CartPage /> },
       // CheckoutPage guards itself: guests get the inline phone-OTP panel (Fast checkout) or are sent to /signin exactly like RequireAuth did.
-      { path: "/checkout", element: <CheckoutPage /> },
+      { path: "/checkout/address?", element: <CheckoutPage /> },
       { path: "/combos", element: <CombosPage /> },
       // Pages owned by growth add-ons (404 unless the add-on is ON for the store). Placed before the dynamic category routes.
       { path: "/blog", element: <GrowthRoute module="seoCms" view="blog" /> },

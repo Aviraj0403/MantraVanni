@@ -85,8 +85,11 @@ export default function CheckoutPage() {
   // Flag to stop recovery from firing while the payment handler is already running
   const isHandlingPayment = useRef(false);
 
+  const previousAddressIds = useRef(null);
   const [addresses, setAddresses] = useState([]);
   const [selectedAddress, setSelectedAddress] = useState(null);
+  const [confirmedAddress, setConfirmedAddress] = useState(null);
+  const reviewing = location.pathname === "/checkout" && !!selectedAddress && selectedAddress === confirmedAddress;
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isPlacingOrder, setIsPlacingOrder] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState("Razorpay");
@@ -188,8 +191,14 @@ export default function CheckoutPage() {
   }, [isAuthenticated, orderItems, discountCode, shippingAddressPayload, paymentMethod]);
 
   useEffect(() => {
-    refreshQuote();
-  }, [refreshQuote]);
+    if (reviewing) {
+      refreshQuote();
+    } else {
+      quoteSeq.current++;
+      setQuote(null);
+      setIsQuoting(false);
+    }
+  }, [refreshQuote, reviewing]);
 
   // COD shield: a "COD not available here" verdict belongs to the delivery pincode, so forget it when that changes.
   const shipPin = shippingAddressPayload?.postalCode;
@@ -253,26 +262,35 @@ export default function CheckoutPage() {
   }, [extraGateways, paymentMethod]);
 
   useEffect(() => {
-    if (!isAuthenticated) return;
+    if (!isAuthenticated || isSidebarOpen) return;
+    let active = true;
     const fetchAddresses = async () => {
       try {
         const { data } = await axios.get("/users/getaddresses", { withCredentials: true });
-        setAddresses(data.data || []);
+        if (!active) return;
+        const saved = data.data || [];
+        setAddresses(saved);
+        if (previousAddressIds.current) {
+          const added = saved.find((addr) => !previousAddressIds.current.has(addressKey(addr)));
+          previousAddressIds.current = null;
+          if (added) setSelectedAddress(added);
+        }
       } catch {
-        toast.error("Failed to load addresses");
+        if (active) toast.error("Failed to load addresses");
       } finally {
-        setAddressesLoaded(true);
+        if (active) setAddressesLoaded(true);
       }
     };
     fetchAddresses();
+    return () => { active = false; };
   }, [isAuthenticated, isSidebarOpen]);
 
   useEffect(() => {
-    if (addrMode === "saved" && addresses.length > 0 && !selectedAddress) {
+    if (fastReady && (!fast || fast.savedAddresses) && addrMode === "saved" && addresses.length > 0 && !selectedAddress) {
       const defaultAddr = addresses.find((a) => a.isDefault);
       setSelectedAddress(defaultAddr || addresses[0]);
     }
-  }, [addresses, selectedAddress, addrMode]);
+  }, [addresses, selectedAddress, addrMode, fastReady, fast]);
 
   // Fast checkout: nothing to pick from (no saved addresses, or the shop turned saved addresses off) => go straight to the quick form.
   const savedPickerOn = !!fast?.savedAddresses && addresses.length > 0;
@@ -314,7 +332,12 @@ export default function CheckoutPage() {
   const rememberRef = useRef(rememberAddressAfterOrder);
   rememberRef.current = rememberAddressAfterOrder;
 
-  const refreshAddresses = () => setIsSidebarOpen(false);
+  const refreshAddresses = () => {
+    previousAddressIds.current = new Set(addresses.map(addressKey));
+    setAddressesLoaded(false);
+    setAddresses([]);
+    setSelectedAddress(null);
+  };
 
   /* ---------------- recovery of an interrupted online payment (this tab, < 15 min) ---------------- */
   const finishWithOrder = useCallback(
@@ -823,7 +846,7 @@ export default function CheckoutPage() {
         <div className="w-full max-w-md bg-brand-bg shadow-md border border-secondary-200 rounded-2xl p-6 sm:p-8">
           <h1 className="font-serif text-xl font-bold text-brand-text mb-1 text-center">Sign in to checkout</h1>
           <p className="text-sm text-gray-600 mb-5 text-center">Verify your mobile number to continue. Your cart is saved.</p>
-          <InlineOtpLogin />
+          <InlineOtpLogin signInHref="/signin?redirect=/checkout/address" />
         </div>
       </div>
     );
@@ -863,20 +886,23 @@ export default function CheckoutPage() {
     );
   }
 
-  return (
-    <div className="min-h-screen bg-brand-bg flex justify-center items-start p-4 sm:p-8">
-      <AddressSidebar
-        isOpen={isSidebarOpen}
-        onClose={() => setIsSidebarOpen(false)}
-        refreshAddresses={refreshAddresses}
-        userName={user?.userName || ""}
-        email={user?.email || ""}
-      />
+  if (!reviewing) {
+    if (isPlacingOrder || !fastReady || !addressesLoaded) {
+      return <p role="status" className="py-16 text-center">{isPlacingOrder ? "Confirming payment..." : "Loading addresses..."}</p>;
+    }
 
-      <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-brand-bg shadow-md border border-secondary-200 rounded-2xl p-6 sm:p-8">
-          <h1 className="font-serif text-xl font-bold text-brand-text mb-6 text-center">Shipping Information</h1>
-
+    return (
+      <div className="min-h-[60vh] bg-brand-bg p-4 sm:p-8">
+        <AddressSidebar
+          isOpen={isSidebarOpen}
+          onClose={() => setIsSidebarOpen(false)}
+          refreshAddresses={refreshAddresses}
+          userName={user?.userName || ""}
+          email={user?.email || ""}
+        />
+        <div className="mx-auto max-w-xl rounded-2xl border border-secondary-200 p-6 shadow-md sm:p-8">
+          <Link to="/cart" className="text-sm font-semibold text-primary-600">&larr; Back to cart</Link>
+          <h1 className="mt-4 mb-6 font-serif text-2xl font-bold text-brand-text">Delivery Address</h1>
           {fast ? (
             <>
               {savedPickerOn && (
@@ -890,6 +916,7 @@ export default function CheckoutPage() {
               )}
               {quickMode && (
                 <QuickAddressForm
+                  initialAddress={selectedAddress}
                   config={fast}
                   user={user}
                   onChange={onQuickAddress}
@@ -906,9 +933,9 @@ export default function CheckoutPage() {
               {addresses.length > 0 ? (
                 addresses.map((addr) => (
                   <label
-                    key={addr._id}
+                    key={addressKey(addr)}
                     className={`block border-2 rounded-xl p-4 cursor-pointer transition focus-within:ring-2 focus-within:ring-primary-400 ${
-                      selectedAddress?._id === addr._id
+                      addressKey(selectedAddress) === addressKey(addr)
                         ? "border-primary-500 bg-primary-50"
                         : "border-secondary-200 hover:bg-secondary-50"
                     }`}
@@ -917,7 +944,7 @@ export default function CheckoutPage() {
                       <input
                         type="radio"
                         name="address"
-                        checked={selectedAddress?._id === addr._id}
+                        checked={addressKey(selectedAddress) === addressKey(addr)}
                         onChange={() => setSelectedAddress(addr)}
                         className="mt-1 text-primary-500"
                       />
@@ -949,6 +976,46 @@ export default function CheckoutPage() {
             </div>
             </>
           )}
+
+          <button
+            type="button"
+            disabled={!selectedAddress}
+            onClick={() => {
+              setConfirmedAddress(selectedAddress);
+              navigate("/checkout", { state: location.state });
+            }}
+            className="w-full rounded-xl bg-[#8b2b55] py-3.5 font-bold text-white hover:bg-[#651a3f] disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Continue to Checkout
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-brand-bg flex justify-center items-start p-4 sm:p-8">
+      <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="bg-brand-bg shadow-md border border-secondary-200 rounded-2xl p-6 sm:p-8">
+          <h1 className="font-serif text-xl font-bold text-brand-text mb-6 text-center">Checkout</h1>
+
+          <div className="mb-6 rounded-xl border border-secondary-200 p-4">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="font-semibold text-brand-text">Delivery Address</h2>
+              <button
+                type="button"
+                disabled={isPlacingOrder}
+                className="text-sm font-semibold text-primary-600 hover:underline"
+                onClick={() => navigate(-1)}
+              >
+                Change address
+              </button>
+            </div>
+            <p className="mt-2 text-sm">{shippingAddressPayload.name} &middot; {shippingAddressPayload.phoneNumber}</p>
+            <p className="text-sm text-gray-600">
+              {shippingAddressPayload.street}, {shippingAddressPayload.city}, {shippingAddressPayload.state} - {shippingAddressPayload.postalCode}
+            </p>
+          </div>
 
           <h2 className="text-center font-serif font-bold text-lg mb-4 text-brand-text">Select Payment Method</h2>
 

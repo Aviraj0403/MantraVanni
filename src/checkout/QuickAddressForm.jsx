@@ -13,19 +13,19 @@ const inputCls = (bad) =>
  *  - minimalFields: only phone + pincode + street are asked; name / city / state / label sit under "add more details"
  *    (they open automatically when the pincode could not fill city + state).
  *  - pincodeAutofill: city + state are filled from the 6-digit pincode (debounced); never overwrites a value the shopper typed.
- * It reports a COMPLETE, valid address upward (debounced) or null.
+ * It reports a COMPLETE, valid address upward or null.
  */
-export default function QuickAddressForm({ config, user, onChange, saveable, saveChecked, onSaveChange }) {
+export default function QuickAddressForm({ config, user, initialAddress, onChange, saveable, saveChecked, onSaveChange }) {
   const minimal = !!config?.minimalFields;
   const autofill = !!config?.pincodeAutofill;
 
-  const [phone, setPhone] = useState(() => last10(user?.phoneNumber || user?.phone));
-  const [pincode, setPincode] = useState("");
-  const [street, setStreet] = useState("");
-  const [name, setName] = useState("");
-  const [city, setCity] = useState("");
-  const [state, setState] = useState("");
-  const [label, setLabel] = useState("Home");
+  const [phone, setPhone] = useState(() => last10(initialAddress?.phoneNumber || user?.phoneNumber || user?.phone));
+  const [pincode, setPincode] = useState(initialAddress?.pincode || "");
+  const [street, setStreet] = useState(initialAddress?.street || "");
+  const [name, setName] = useState(initialAddress?.name || "");
+  const [city, setCity] = useState(initialAddress?.city || "");
+  const [state, setState] = useState(initialAddress?.state || "");
+  const [label, setLabel] = useState(initialAddress?.label || "Home");
   const [moreOpen, setMoreOpen] = useState(false);
   const [touched, setTouched] = useState({});
   const edited = useRef({ city: false, state: false }); // shopper typed this value themselves
@@ -48,25 +48,19 @@ export default function QuickAddressForm({ config, user, onChange, saveable, sav
   const streetOk = street.trim().length >= 3;
   const complete = phoneOk && pinReady && streetOk && !!city.trim() && !!state.trim();
 
-  // Debounced hand-off so the parent (and its price quote) is not re-run on every keystroke.
-  const cb = useRef(onChange);
-  cb.current = onChange;
+  // Keep the continue button in sync with edits. Pricing starts only after confirmation.
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (!complete) return cb.current(null);
-      cb.current({
-        label,
-        name: name.trim() || user?.userName || "Customer",
-        phoneNumber: phone,
-        street: street.trim(),
-        city: city.trim(),
-        state: state.trim(),
-        pincode,
-        country: "India",
-      });
-    }, 500);
-    return () => clearTimeout(timer);
-  }, [complete, label, name, phone, street, city, state, pincode, user?.userName]);
+    onChange(complete ? {
+      label,
+      name: name.trim() || user?.userName || "Customer",
+      phoneNumber: phone,
+      street: street.trim(),
+      city: city.trim(),
+      state: state.trim(),
+      pincode,
+      country: "India",
+    } : null);
+  }, [onChange, complete, label, name, phone, street, city, state, pincode, user?.userName]);
 
   const touch = (k) => setTouched((t) => ({ ...t, [k]: true }));
   const phoneBad = touched.phone && !phoneOk;
