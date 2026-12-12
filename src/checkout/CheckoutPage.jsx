@@ -1,3 +1,4 @@
+import CheckoutButton from "./CheckoutButton";
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useLocation, useNavigate, Link, Navigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
@@ -977,8 +978,7 @@ export default function CheckoutPage() {
             </>
           )}
 
-          <button
-            type="button"
+          <CheckoutButton
             disabled={!selectedAddress}
             onClick={() => {
               setConfirmedAddress(selectedAddress);
@@ -987,7 +987,7 @@ export default function CheckoutPage() {
             className="w-full rounded-xl bg-[#8b2b55] py-3.5 font-bold text-white hover:bg-[#651a3f] disabled:cursor-not-allowed disabled:opacity-50"
           >
             Continue to Checkout
-          </button>
+          </CheckoutButton>
         </div>
       </div>
     );
@@ -1073,14 +1073,13 @@ export default function CheckoutPage() {
             </p>
 
             <div className="flex justify-center mt-4">
-              <button
-                type="button"
+              <CheckoutButton
                 onClick={placeOrder}
                 disabled={payDisabled}
                 className="w-full sm:w-auto bg-primary-500 text-white font-extrabold px-10 py-3.5 rounded-xl hover:bg-primary-600 disabled:opacity-60 disabled:cursor-not-allowed transition shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
               >
                 {payLabel}
-              </button>
+              </CheckoutButton>
             </div>
           </fieldset>
         </div>

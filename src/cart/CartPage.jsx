@@ -1,3 +1,4 @@
+import CheckoutButton from "../checkout/CheckoutButton";
 import React, { useState } from "react";
 import useStoreModule from "../hooks/useStoreModule";
 import { ArrowLeft, LoaderCircle, Minus, Plus, ShieldCheck, ShoppingBag, Tag, Trash2, Truck, X } from "lucide-react";
@@ -316,7 +317,7 @@ export default function CartPage() {
                 <p className="text-xl font-extrabold text-[#8b2b55]">{formatINR(finalAmount)}</p>
               </div>
             </div>
-            <button
+            <CheckoutButton
               onClick={() => navigate("/checkout/address", {
                 state: { appliedCoupon: coupon.applied ? coupon : null },
               })}
@@ -324,7 +325,7 @@ export default function CartPage() {
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#8b2b55] py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(105,3,12,0.22)] transition hover:bg-[#651a3f] active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-[#c8bbb5] disabled:shadow-none"
             >
               <ShieldCheck size={18} /> Proceed to Checkout
-            </button>
+            </CheckoutButton>
 
 
 

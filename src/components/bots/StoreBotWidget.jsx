@@ -142,7 +142,7 @@ const StoreBotWidget = () => {
           type="button"
           onClick={() => setOpen(true)}
           aria-label={`Chat with ${name}`}
-          className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-[60] flex h-14 w-14 items-center justify-center rounded-full text-white shadow-xl md:bottom-[max(1rem,env(safe-area-inset-bottom))] transition hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-black/20"
+          className="fixed [body:has([data-checkout-action])_&]:mb-16 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-[60] flex h-14 w-14 items-center justify-center rounded-full text-white shadow-xl md:bottom-[max(1rem,env(safe-area-inset-bottom))] transition hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-black/20"
           style={{ backgroundColor: color, [side]: "1rem" }}
         >
           <Avatar size={30} />
