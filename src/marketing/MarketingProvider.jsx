@@ -3,8 +3,9 @@ import { useQuery } from "@tanstack/react-query";
 import { getPublicSettings } from "../services/settingsApi";
 
 const MarketingRoot = lazy(() => import("./MarketingRoot.jsx"));
+const MANTRAVANNI_PIXEL_ID = "1726752462209212";
 
-/** Mounted once in the layout. Renders nothing (and loads no marketing code) unless public settings enable it. */
+/** Wait for store settings and respect the marketing switch before loading Meta. */
 export default function MarketingProvider() {
   const { data } = useQuery({
     queryKey: ["publicSettings"],
@@ -12,10 +13,10 @@ export default function MarketingProvider() {
     staleTime: 5 * 60 * 1000,
   });
   const m = data?.marketing;
-  if (!m || m.enabled !== true || !m.pixelId) return null;
+  if (m?.enabled !== true) return null;
   return (
     <Suspense fallback={null}>
-      <MarketingRoot pixelId={m.pixelId} consentRequired={!!m.consentRequired} />
+      <MarketingRoot pixelId={MANTRAVANNI_PIXEL_ID} consentRequired={!!m.consentRequired} />
     </Suspense>
   );
 }
