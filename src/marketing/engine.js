@@ -2,7 +2,6 @@
 import { readAttribution, captureAttribution } from "./attribution";
 
 const CONSENT_KEY = "mv_consent";
-const PIXEL_SRC = "https://connect.facebook.net/en_US/fbevents.js";
 const MIRRORED = new Set(["PageView", "ViewContent", "AddToCart", "InitiateCheckout", "Search", "AddPaymentInfo"]);
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "https://apicrm.jdinfotechsolutions.in/v1/api";
 
@@ -34,30 +33,13 @@ const dismissedThisSession = () => {
 };
 
 function loadPixel() {
-  const id = state.cfg?.pixelId;
-  if (!id || state.pixelReady || typeof window === "undefined") return;
-  if (!window.fbq) {
-    const n = (window.fbq = function () {
-      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-    });
-    if (!window._fbq) window._fbq = n;
-    n.push = n;
-    n.loaded = true;
-    n.version = "2.0";
-    n.queue = [];
-    const s = document.createElement("script");
-    s.async = true;
-    s.src = PIXEL_SRC;
-    document.head.appendChild(s);
-  }
-  if (state.cfg.consentRequired) window.fbq("consent", "revoke");
-  window.fbq("init", id);
-  if (isAllowed()) window.fbq("consent", "grant");
+  if (!isAllowed() || state.pixelReady || typeof window === "undefined") return;
+  window.initMantraVanniPixel(state.cfg.consentRequired);
   state.pixelReady = true;
 }
 
 export function initEngine(cfg) {
-  state.cfg = { pixelId: String(cfg.pixelId || ""), consentRequired: !!cfg.consentRequired };
+  state.cfg = { consentRequired: !!cfg.consentRequired };
   state.consent = readConsent();
   captureAttribution();
   if (isAllowed()) loadPixel();

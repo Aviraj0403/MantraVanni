@@ -5,7 +5,7 @@ import { registerMarketingEngine } from "./api";
 import ConsentBanner from "./ConsentBanner.jsx";
 import { captureAttribution } from "./attribution";
 
-export default function MarketingRoot({ pixelId, consentRequired }) {
+export default function MarketingRoot({ consentRequired }) {
   const { pathname } = useLocation();
   useSyncExternalStore(engine.subscribe, engine.getSnapshot);
   const st = engine.getState();
@@ -13,7 +13,7 @@ export default function MarketingRoot({ pixelId, consentRequired }) {
 
   useEffect(() => {
     try {
-      engine.initEngine({ pixelId, consentRequired });
+      engine.initEngine({ consentRequired });
       registerMarketingEngine(engine);
     } catch { /* ignore */ }
     const open = () => engine.openBanner();
@@ -22,7 +22,7 @@ export default function MarketingRoot({ pixelId, consentRequired }) {
       window.removeEventListener("mv:consent-open", open);
       registerMarketingEngine(null);
     };
-  }, [pixelId, consentRequired]);
+  }, [consentRequired]);
 
   const allowed = engine.isAllowed();
   useEffect(() => {

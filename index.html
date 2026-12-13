@@ -28,6 +28,33 @@
     <!-- Google Site Verification -->
     <meta name="google-site-verification" content="rM-x0Dtxaq4QbrVGnM_O5Qf6IdnyBtDIcbymVFDiZKk" />
 
+    <!-- Meta Pixel Code -->
+    <script>
+      // The app checks marketing settings and consent before calling this loader.
+      // React Router sends PageView once per page with the server event ID.
+      window.initMantraVanniPixel = function (consentRequired) {
+        if (!window.fbq) {
+          const fbq = window.fbq = function () {
+            if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+            else fbq.queue.push(arguments);
+          };
+          if (!window._fbq) window._fbq = fbq;
+          fbq.push = fbq;
+          fbq.loaded = true;
+          fbq.version = "2.0";
+          fbq.queue = [];
+          const script = document.createElement("script");
+          script.async = true;
+          script.src = "https://connect.facebook.net/en_US/fbevents.js";
+          document.head.appendChild(script);
+        }
+        if (consentRequired) window.fbq("consent", "revoke");
+        window.fbq("init", "1726752462209212");
+        window.fbq("consent", "grant");
+      };
+    </script>
+    <!-- End Meta Pixel Code -->
+
     <!-- Critical loader styles are available before React or the app stylesheet. -->
     <link rel="preload" as="image" href="/mantravanni-diya-loader.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/loader.css" />
