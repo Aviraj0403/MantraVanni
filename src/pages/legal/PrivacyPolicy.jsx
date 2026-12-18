@@ -1,7 +1,5 @@
 import React from "react";
-import { useQuery } from "@tanstack/react-query";
 import PolicyLayout from "./PolicyLayout";
-import { getPublicSettings } from "../../services/settingsApi";
 
 // Generic template - see the legal note in PolicyLayout.jsx (needs legal review before go-live).
 const sections = [
@@ -51,9 +49,7 @@ const marketingSection = {
 };
 
 export default function PrivacyPolicy() {
-  const { data } = useQuery({ queryKey: ["publicSettings"], queryFn: getPublicSettings, staleTime: 5 * 60 * 1000 });
-  const marketingOn = data?.marketing?.enabled === true;
-  const list = marketingOn ? sections.flatMap((s) => (s.id === "cookies" ? [marketingSection, s] : [s])) : sections;
+  const list = sections.flatMap((s) => (s.id === "cookies" ? [marketingSection, s] : [s]));
   return (
     <PolicyLayout
       title="Privacy Policy"

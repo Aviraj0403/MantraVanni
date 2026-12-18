@@ -1,5 +1,5 @@
-// Marketing engine: Meta Pixel loader, consent, track() with server mirroring. Loaded lazily (only when marketing is enabled).
-import { readAttribution, captureAttribution } from "./attribution";
+// Consent-gated storefront Pixel with optional server mirroring.
+import { readAttribution } from "./attribution";
 
 const CONSENT_KEY = "mv_consent";
 const MIRRORED = new Set(["PageView", "ViewContent", "AddToCart", "InitiateCheckout", "Search", "AddPaymentInfo"]);
@@ -26,7 +26,8 @@ function readConsent() {
 }
 
 /** Is tracking allowed right now (consent not needed, or accepted)? */
-export const isAllowed = () => !!state.cfg && (!state.cfg.consentRequired || state.consent === "accept");
+export const isAllowed = () => !!state.cfg && state.consent !== "decline" &&
+  (!state.cfg.consentRequired || state.consent === "accept");
 
 const dismissedThisSession = () => {
   try { return sessionStorage.getItem("mv_consent_dismissed") === "1"; } catch { return false; }
@@ -34,16 +35,18 @@ const dismissedThisSession = () => {
 
 function loadPixel() {
   if (!isAllowed() || state.pixelReady || typeof window === "undefined") return;
-  window.initMantraVanniPixel(state.cfg.consentRequired);
+  window.initMantraVanniPixel();
   state.pixelReady = true;
 }
 
 export function initEngine(cfg) {
-  state.cfg = { consentRequired: !!cfg.consentRequired };
-  state.consent = readConsent();
-  captureAttribution();
-  if (isAllowed()) loadPixel();
-  state.bannerOpen = state.cfg.consentRequired && !state.consent && !dismissedThisSession();
+  if (!state.cfg) state.consent = readConsent();
+  state.cfg = cfg;
+  if (isAllowed()) {
+    if (state.pixelReady) window.fbq?.("consent", "grant");
+    else loadPixel();
+  } else if (state.pixelReady) window.fbq?.("consent", "revoke");
+  state.bannerOpen = cfg.consentRequired && !state.consent && !dismissedThisSession();
   emit();
 }
 
@@ -143,7 +146,7 @@ export function track(eventName, custom) {
     if (data.value != null && !data.currency) data.currency = "INR";
     loadPixel();
     window.fbq?.("track", eventName, data, { eventID: eventId });
-    if (!MIRRORED.has(eventName)) return;
+    if (!state.cfg.serverEnabled || !MIRRORED.has(eventName)) return;
     const body = {
       eventName,
       eventId,
@@ -183,8 +186,8 @@ export function trackPurchase(orderId, { value, items } = {}) {
 /** Fields merged into the order API bodies. */
 export function orderFields() {
   try {
-    if (!state.cfg) return {};
-    const allowed = isAllowed();
+    if (!state.cfg?.serverEnabled) return {};
+    if (!isAllowed()) return { consent: false };
     const a = readAttribution();
     const attribution = a
       ? {
@@ -192,14 +195,11 @@ export function orderFields() {
           fbclid: a.fbclid, landingPath: a.landingPath, referrer: a.referrer, clickAt: a.clickAt,
         }
       : {};
-    const out = { consent: allowed };
-    if (allowed) {
-      const fbp = cookie("_fbp");
-      const fbc = getFbc();
-      if (fbp) { out.fbp = fbp; attribution.fbp = fbp; }
-      if (fbc) { out.fbc = fbc; attribution.fbc = fbc; }
-    }
-    out.attribution = attribution;
+    const out = { consent: true, attribution };
+    const fbp = cookie("_fbp");
+    const fbc = getFbc();
+    if (fbp) { out.fbp = fbp; attribution.fbp = fbp; }
+    if (fbc) { out.fbc = fbc; attribution.fbc = fbc; }
     return out;
   } catch {
     return {};

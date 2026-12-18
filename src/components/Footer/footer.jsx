@@ -79,9 +79,7 @@ export default function Footer() {
               <li><Link to="/shipping-policy" className={footerLinkClass}>Shipping policy</Link></li>
               <li><Link to="/privacy-policy" className={footerLinkClass}>Privacy policy</Link></li>
               <li><Link to="/terms-and-conditions" className={footerLinkClass}>Terms & conditions</Link></li>
-              {storeSettings?.marketing?.enabled === true && storeSettings?.marketing?.consentRequired === true && (
-                <li><button type="button" onClick={openConsentPreferences} className={footerLinkClass}>Cookie & ad preferences</button></li>
-              )}
+              <li><button type="button" onClick={openConsentPreferences} className={footerLinkClass}>Cookie & ad preferences</button></li>
               <li><Link to="/faq" className={footerLinkClass}>Common questions</Link></li>
               <li><Link to="/contact-us" className={footerLinkClass}>Contact us</Link></li>
             </ul>

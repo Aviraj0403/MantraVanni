@@ -1,21 +1,22 @@
-import React, { lazy, Suspense } from "react";
+import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getPublicSettings } from "../services/settingsApi";
+import MarketingRoot from "./MarketingRoot.jsx";
 
-const MarketingRoot = lazy(() => import("./MarketingRoot.jsx"));
-
-/** Wait for store settings and respect the marketing switch before loading Meta. */
+/** The storefront has its own Pixel. Only mirror events when the CRM enables marketing. */
 export default function MarketingProvider() {
-  const { data } = useQuery({
+  const { data, isPending } = useQuery({
     queryKey: ["publicSettings"],
     queryFn: getPublicSettings,
     staleTime: 5 * 60 * 1000,
   });
+  if (isPending) return null;
   const m = data?.marketing;
-  if (m?.enabled !== true) return null;
+  const serverEnabled = m?.enabled === true;
   return (
-    <Suspense fallback={null}>
-      <MarketingRoot consentRequired={!!m.consentRequired} />
-    </Suspense>
+    <MarketingRoot
+      serverEnabled={serverEnabled}
+      consentRequired={!serverEnabled || m.consentRequired !== false}
+    />
   );
 }

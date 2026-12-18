@@ -45,7 +45,7 @@ const Layout = () => {
       {/* JD Bot store support widget (renders only if enabled for this tenant) */}
       {!isSignIn && <StoreBotWidget />}
 
-      {/* Meta Pixel + consent banner (renders nothing unless marketing is enabled for this tenant) */}
+      {/* Meta Pixel and ad preferences */}
       <MarketingProvider />
     </div>
   );

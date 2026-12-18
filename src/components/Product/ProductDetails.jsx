@@ -18,7 +18,7 @@ import { useCartActions } from "../../hooks/useCartActions";
 import ReviewTab from "../../pages/Review/ReviewTab";
 import useCombosEnabled, { formatINR } from "../../hooks/useCombosEnabled";
 import usePageMeta from "../../hooks/usePageMeta";
-import { track } from "../../marketing/api";
+import { track, useTrackingAllowed } from "../../marketing/api";
 import { isOutOfStock, getStockQty } from "../../utils/stock";
 
 /* ── color util ── */
@@ -133,9 +133,9 @@ export default function ProductDetails() {
     }
   }, [product]);
 
-  /* Meta Pixel ViewContent (no-op unless marketing is enabled) */
+  const trackingAllowed = useTrackingAllowed();
   useEffect(() => {
-    if (!product?._id) return;
+    if (!trackingAllowed || !product?._id) return;
     track("ViewContent", {
       content_ids: [String(product._id)],
       content_type: "product_group",
@@ -144,7 +144,7 @@ export default function ProductDetails() {
       currency: "INR",
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [product?._id]);
+  }, [product?._id, trackingAllowed]);
 
   const handleVariantChange = (v) => {
     setVariant(v);
