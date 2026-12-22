@@ -52,7 +52,8 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const validateSession = async () => {
       try {
-        const res = await Axios.get("/auth/me");
+        // Restore a session when possible. Private pages decide when to ask for login.
+        const res = await Axios.get("/auth/me", { optionalSession: true });
         if (res.data?.data) {
           handleSetUser(res.data.data);
           dispatch(fetchBackendCart()).catch(() => {});

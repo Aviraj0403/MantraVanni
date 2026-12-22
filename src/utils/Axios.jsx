@@ -65,7 +65,7 @@ export const clearLocalSession = () => {
 };
 
 /** Returns true when the error carries a security code (caller must not refresh/retry). */
-const handleSessionCode = (error) => {
+const handleSessionCode = (error, optionalSession = false) => {
   const code = error?.response?.data?.code;
   if (!SESSION_CODES.includes(code)) return false;
 
@@ -86,6 +86,7 @@ const handleSessionCode = (error) => {
 
   // ACCOUNT_BLOCKED / SESSION_REVOKED (/ ACCOUNT_LOCKED outside a form): drop the session, ask to sign in.
   clearLocalSession();
+  if (optionalSession) return true;
   if (here !== '/signin' && here !== '/signup' && !sessionRedirecting) {
     sessionRedirecting = true;
     const reason = code === 'ACCOUNT_BLOCKED' ? 'account_blocked' : code === 'ACCOUNT_LOCKED' ? 'account_locked' : 'session_revoked';
@@ -123,9 +124,10 @@ Axios.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config || {};
+    const { optionalSession } = originalRequest;
 
     // Suspended store / blocked / locked / revoked session → never refresh.
-    if (handleSessionCode(error)) return Promise.reject(error);
+    if (handleSessionCode(error, optionalSession)) return Promise.reject(error);
 
     // Don't retry on these endpoints to avoid infinite loops
     const skipRefreshRoutes = [
@@ -152,7 +154,7 @@ Axios.interceptors.response.use(
           failedQueue.push({ resolve, reject });
         })
           .then(() => Axios(originalRequest))
-          .catch((err) => Promise.reject(err));
+          .catch((err) => Promise.reject(optionalSession ? error : err));
       }
 
       originalRequest._retry = true;
@@ -185,10 +187,14 @@ Axios.interceptors.response.use(
         processQueue(refreshError, null);
         isRefreshing = false;
 
-        if (handleSessionCode(refreshError)) return Promise.reject(refreshError);
+        if (handleSessionCode(refreshError, optionalSession)) {
+          return Promise.reject(optionalSession ? error : refreshError);
+        }
 
         // Clear auth-related storage only (keep guest wishlist / search history etc.)
         clearLocalSession();
+        // Return the original 401 so the startup check also clears any cached user.
+        if (optionalSession) return Promise.reject(error);
 
         // Redirect to login with return URL
         const currentPath = window.location.pathname;
